@@ -173,24 +173,24 @@ const filteredToolsList = computed(() => {
                     </div>
                 </el-card>
 
-                <el-card class="mb-3">
-                    <el-custom-card-title>已经完成的内容</el-custom-card-title>
+                <el-card>
+                    <el-custom-card-title>记录想要做的内容</el-custom-card-title>
+                    <el-tag type="primary" effect="dark">请求封装($fetch)</el-tag>
+                    <el-tag type="primary" effect="dark">AI应用</el-tag>
+                    <el-tag type="primary" effect="dark">GIS</el-tag>
+                    <el-tag type="primary" effect="dark">国内外地图调用</el-tag>
+                    <el-tag type="primary" effect="dark">国内访问地址</el-tag>
+                </el-card>
 
+                <el-card class="mb-3">
+                    <el-custom-card-title>记录做过的内容</el-custom-card-title>
                     <el-tag type="primary" effect="dark">手动路由行为</el-tag>
                     <el-tag type="primary" effect="dark">导航layout</el-tag>
                     <el-tag type="primary" effect="dark">github page部署</el-tag>
                     <el-tag type="primary" effect="dark">百万级数据 Echarts</el-tag>
                     <el-tag type="primary" effect="dark">构建时间打标</el-tag>
-                </el-card>
-
-                <el-card>
-                    <el-custom-card-title>正在规划中的内容</el-custom-card-title>
-
                     <el-tag type="primary" effect="dark">NavTab标签导航</el-tag>
                     <el-tag type="primary" effect="dark">SPA的页面手动刷新</el-tag>
-                    <el-tag type="primary" effect="dark">GIS</el-tag>
-                    <el-tag type="primary" effect="dark">国内外地图调用</el-tag>
-                    <el-tag type="primary" effect="dark">国内访问地址</el-tag>
                 </el-card>
             </el-col>
         </el-row>
