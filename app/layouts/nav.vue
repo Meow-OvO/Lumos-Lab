@@ -16,17 +16,14 @@ const reloadCurrentPage = () => {
 
 <template>
     <el-container class="layout-container-demo">
-        <el-aside width="auto" class="h-[100vh] bg-[#1e293b] pt-[0px]">
+        <!-- bg-[#1e293b] -->
+        <el-aside width="auto" class="nav-aside h-[100vh] bg-[#fff] pt-[0px]">
             <el-scrollbar>
-                <el-menu
-                    background-color="#001428"
-                    text-color="#bbb"
-                    active-text-color="#fff"
-                    class="nav-menu"
-                    :collapse="menuCollapse"
-                    router
-                    :default-active="$route.path"
-                >
+                <!-- background-color="#001428"
+                text-color="#bbb"
+                active-text-color="#fff" -->
+                <!-- class="nav-menu" -->
+                <el-menu :collapse="menuCollapse" router :default-active="$route.path">
                     <el-menu-item v-for="nav in navRoutes" :index="nav.path">
                         <el-icon><Icon :name="nav.meta.icon" /></el-icon>
                         <span>{{ nav.meta.title }}</span>
@@ -109,24 +106,29 @@ const reloadCurrentPage = () => {
     height: calc(100vh - 100px);
 }
 
+.nav-aside {
+    border-right: solid 1px var(--el-menu-border-color);
+}
+
 /* ==================== 菜单容器 ==================== */
 .el-menu.el-menu {
-    background-color: #1e293b;
+    /* background-color: #1e293b; */
     border-right: none;
 }
 
 /* ==================== 菜单项 ==================== */
-.el-menu .el-menu-item {
+/* .el-menu .el-menu-item {
     color: #cbd5e1;
 }
 
 .el-menu .el-menu-item:hover {
     background-color: #334155;
     color: #ffffff;
-}
+} */
 
 .el-menu .el-menu-item.is-active {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    background: var(--el-color-primary);
+    /* background: linear-gradient(135deg, #3b82f6, #2563eb); */
     color: #ffffff;
 }
 
@@ -135,7 +137,7 @@ const reloadCurrentPage = () => {
 }
 
 /* ==================== 子菜单 ==================== */
-.el-menu .el-sub-menu .el-sub-menu__title {
+/* .el-menu .el-sub-menu .el-sub-menu__title {
     color: #cbd5e1;
 }
 
@@ -146,15 +148,15 @@ const reloadCurrentPage = () => {
 
 .el-menu .el-sub-menu.is-opened > .el-sub-menu__title {
     color: #ffffff;
-}
+} */
 
 /* ==================== 菜单组标题 ==================== */
-.el-menu .el-menu-item-group__title {
+/* .el-menu .el-menu-item-group__title {
     color: #64748b;
-}
+} */
 
 /* ==================== 折叠模式下的弹出菜单 ==================== */
-.el-menu--popup.el-menu--popup {
+/* .el-menu--popup.el-menu--popup {
     background-color: #1e293b;
 }
 
@@ -170,7 +172,7 @@ const reloadCurrentPage = () => {
 .el-menu--popup .el-menu-item.is-active {
     background: linear-gradient(135deg, #3b82f6, #2563eb);
     color: #ffffff;
-}
+} */
 
 .nav-tab-container {
     border-top: 1px solid #cbd5e1;
