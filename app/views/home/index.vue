@@ -173,11 +173,12 @@ const filteredToolsList = computed(() => {
                     </div>
                 </el-card>
 
-                <el-card>
+                <el-card class="mb-3">
                     <el-custom-card-title>记录想要做的内容</el-custom-card-title>
                     <el-tag type="primary" effect="dark">请求封装($fetch)</el-tag>
                     <el-tag type="primary" effect="dark">AI应用</el-tag>
                     <el-tag type="primary" effect="dark">GIS</el-tag>
+                    <el-tag type="primary" effect="dark">Teleport</el-tag>
                     <el-tag type="primary" effect="dark">国内外地图调用</el-tag>
                     <el-tag type="primary" effect="dark">国内访问地址</el-tag>
                 </el-card>
