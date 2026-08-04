@@ -14,6 +14,7 @@
 - 通过 `lo_*` 的方式调用 lodash，支持树摇，需要在配置文件声明用到的方法
 - 隐藏服务启动时终端二维码展示，新增 host 启动参数
 - 增加 HTTPS 服务启动脚本，满足特殊功能调试需求
+- 可以在 `app/plugins/element-plus.client.js` 修改 element-plus 默认配置
 - 经实测, nuxt devtool 会拖慢项目启动, 如果不需要使用可以在配置文件关闭
 
 ## 快速开始
