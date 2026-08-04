@@ -50,7 +50,7 @@ const reloadCurrentPage = () => {
                 <el-row justify="center" align="middle" class="px-3">
                     <Icon class="mr-2 cursor-pointer" name="mage:reload" @click="reloadCurrentPage" />
 
-                    <el-dropdown trigger="click">
+                    <el-dropdown trigger="click" :popper-options="{ modifiers: [{ name: 'preventOverflow', options: { padding: 2 } }] }">
                         <Icon class="cursor-pointer" name="mage:chevron-down" />
 
                         <template #dropdown>
