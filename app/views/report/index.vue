@@ -8,6 +8,8 @@ import performanceRate from "./performanceRate.vue"
 
 import type { TableRowData } from "./type.d.ts"
 
+defineOptions({ name: "report" })
+
 const totalCount = ref(0)
 
 const loading = ref(false)

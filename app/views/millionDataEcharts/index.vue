@@ -5,6 +5,8 @@ import millionDataHandlerWorker from "./millionDataHandler.worker.ts?worker"
 import * as echarts from "echarts"
 import dayjs from "dayjs"
 
+defineOptions({ name: "millionDataEcharts" })
+
 let worker: Worker
 let observer: ResizeObserver
 
