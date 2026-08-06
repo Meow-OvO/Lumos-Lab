@@ -9,5 +9,5 @@ export default defineNuxtPlugin(nuxtApp => {
     // })
     // ElButton.setPropsDefaults({ type: "primary", size: "small" })
 
-    ElCard.setPropsDefaults({ shadow: "never " })
+    ElCard.setPropsDefaults({ shadow: "never" })
 })
