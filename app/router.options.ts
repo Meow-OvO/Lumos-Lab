@@ -10,12 +10,12 @@ const baseRoutes = [
 ]
 
 export const navRoutes = [
-    {
-        path: "/home",
-        name: "home",
-        meta: { layout: "nav", title: "主页", icon: "ep:home-filled" },
-        component: () => import("@/views/home/index.vue")
-    },
+    // {
+    //     path: "/home",
+    //     name: "home",
+    //     meta: { layout: "nav", title: "主页", icon: "ep:home-filled" },
+    //     component: () => import("@/views/home/index.vue")
+    // },
     {
         path: "/devNotes",
         name: "devNotes",
