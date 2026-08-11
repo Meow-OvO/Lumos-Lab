@@ -12,24 +12,30 @@ const reloadCurrentPage = () => {
     currentPageActive.value = false
     nextTick(() => (currentPageActive.value = true))
 }
+
+const menuCollapseing = ref(false)
+watch(menuCollapse, () => {
+    menuCollapseing.value = true
+    setTimeout(() => (menuCollapseing.value = false), 200)
+})
 </script>
 
 <template>
     <el-container class="layout-container-demo">
-        <!-- bg-[#1e293b] -->
-        <el-aside width="auto" class="nav-aside h-[100vh] bg-[#fff] pt-[0px]">
-            <el-scrollbar>
-                <!-- background-color="#001428"
-                text-color="#bbb"
-                active-text-color="#fff" -->
-                <!-- class="nav-menu" -->
-                <el-menu :collapse="menuCollapse" router :default-active="$route.path">
-                    <el-menu-item v-for="nav in navRoutes" :index="nav.path">
-                        <el-icon><Icon :name="nav.meta.icon" /></el-icon>
-                        <span>{{ nav.meta.title }}</span>
-                    </el-menu-item>
-                </el-menu>
-            </el-scrollbar>
+        <el-aside width="auto" class="nav-aside overflow-hidden h-[100vh] bg-[#fff] pt-[0px]">
+            <div class="logo-img-container overflow-hidden" :class="menuCollapse ? 'w-[64px]' : 'w-[200px]'">
+                <img src="@/assets/imgs/logo.jpg" class="logo-img w-full" />
+            </div>
+            <div class="flex-1">
+                <el-scrollbar :class="menuCollapseing && 'menu-scrollbar-transition'" :height="menuCollapse ? 'calc(100vh - 64px)' : 'calc(100vh - 200px)'">
+                    <el-menu class="w-[200px]" :collapse="menuCollapse" router :default-active="$route.path">
+                        <el-menu-item v-for="nav in navRoutes" :index="nav.path">
+                            <el-icon><Icon :name="nav.meta.icon" /></el-icon>
+                            <span>{{ nav.meta.title }}</span>
+                        </el-menu-item>
+                    </el-menu>
+                </el-scrollbar>
+            </div>
         </el-aside>
 
         <el-container>
@@ -108,6 +114,32 @@ const reloadCurrentPage = () => {
 
 .nav-aside {
     border-right: solid 1px var(--el-menu-border-color);
+}
+
+.logo-img-container {
+    transition: width 0.2s;
+    aspect-ratio: 1 / 1;
+    border-bottom: solid 1px var(--el-menu-border-color);
+}
+
+.logo-img {
+    /* transition: width 0.2s; */
+    transform: scale(1.5);
+}
+
+.menu-scrollbar-transition :deep(.el-scrollbar__wrap.el-scrollbar__wrap--hidden-default) {
+    transition: height 0.2s;
+}
+
+/* 覆盖 el-menu 折叠动画的时长，例如改为 0.2 秒 */
+.el-collapse-transition-leave-active,
+.el-collapse-transition-enter-active {
+    transition: 0.2s all ease-in-out !important;
+}
+
+/* 覆盖侧边栏宽度变化的动画时长 */
+.horizontal-collapse-transition {
+    transition: 0.2s all ease-in-out !important;
 }
 
 /* ==================== 菜单容器 ==================== */
