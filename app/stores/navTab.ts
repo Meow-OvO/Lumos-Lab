@@ -8,19 +8,19 @@ export const useNavTabStore = defineStore(
         const homeTabPath = ref("/devNotes")
 
         const router = useRouter()
-        const route = useRoute()
+        const currentRoute = computed(() => router.currentRoute.value)
 
         const cachedTabs = ref<RouteLocationNormalized[]>([])
 
         // 判断当前页左侧是否有标签
         const hasTabsLeft = computed(() => {
-            const index = cachedTabs.value.findIndex(t => t.path === route.path)
+            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
             return index > 0 // 索引大于0说明左侧有标签
         })
 
         // 判断当前页右侧是否有标签
         const hasTabsRight = computed(() => {
-            const index = cachedTabs.value.findIndex(t => t.path === route.path)
+            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
             return index !== -1 && index < cachedTabs.value.length - 1
         })
 
@@ -35,7 +35,7 @@ export const useNavTabStore = defineStore(
             const index = cachedTabs.value.findIndex(t => t.path === tab.path)
             if (index === -1) return
 
-            const isCurrent = route.path === tab.path
+            const isCurrent = currentRoute.value.path === tab.path
 
             let targetPath: string | null = null
             if (isCurrent) {
@@ -49,15 +49,15 @@ export const useNavTabStore = defineStore(
             if (isCurrent && targetPath) router.push(targetPath)
         }
 
-        const tabsRemoveOthers = () => (cachedTabs.value = cachedTabs.value.filter(t => t.path === route.path))
+        const tabsRemoveOthers = () => (cachedTabs.value = cachedTabs.value.filter(t => t.path === currentRoute.value.path))
 
         const tabsRemoveLeft = () => {
-            const index = cachedTabs.value.findIndex(t => t.path === route.path)
+            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
             if (index !== -1) cachedTabs.value = cachedTabs.value.slice(index)
         }
 
         const tabsRemoveRight = () => {
-            const index = cachedTabs.value.findIndex(t => t.path === route.path)
+            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
             if (index !== -1) cachedTabs.value = cachedTabs.value.slice(0, index + 1)
         }
 
