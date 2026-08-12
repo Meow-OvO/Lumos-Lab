@@ -31,7 +31,7 @@ export const navRoutes = [
     {
         path: "/millionDataEcharts",
         name: "millionDataEcharts",
-        meta: { layout: "nav", title: "百万级数据图形渲染", icon: "mdi:chart-line" },
+        meta: { layout: "nav", title: "LTTB降采图形", icon: "mdi:chart-line" },
         component: () => import("@/views/millionDataEcharts/index.vue")
     },
     {
