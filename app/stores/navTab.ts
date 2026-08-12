@@ -5,6 +5,8 @@ import type { RouteLocationNormalized } from "vue-router"
 export const useNavTabStore = defineStore(
     "navTabStore",
     () => {
+        const homeTabPath = ref("/devNotes")
+
         const router = useRouter()
         const route = useRoute()
 
@@ -39,7 +41,7 @@ export const useNavTabStore = defineStore(
             if (isCurrent) {
                 const nextTab = cachedTabs.value[index + 1]
                 const prevTab = cachedTabs.value[index - 1]
-                targetPath = nextTab?.path || prevTab?.path || "/home"
+                targetPath = nextTab?.path || prevTab?.path || homeTabPath.value
             }
 
             cachedTabs.value.splice(index, 1)
@@ -60,12 +62,14 @@ export const useNavTabStore = defineStore(
         }
 
         const tabsRemoveAll = () => {
-            const homeTab = router.resolve("/home") as RouteLocationNormalized
+            const homeTab = router.resolve(homeTabPath.value) as RouteLocationNormalized
             cachedTabs.value = [homeTab]
             router.push(homeTab)
         }
 
-        return { cachedTabs, hasTabsLeft, hasTabsRight, tabsAdd, tabsRemove, tabsRemoveAll, tabsRemoveOthers, tabsRemoveLeft, tabsRemoveRight }
+        return { homeTabPath, cachedTabs, hasTabsLeft, hasTabsRight, tabsAdd, tabsRemove, tabsRemoveAll, tabsRemoveOthers, tabsRemoveLeft, tabsRemoveRight }
     },
-    { persist: true }
+    {
+        persist: { pick: ["cachedTabs"] }
+    }
 )

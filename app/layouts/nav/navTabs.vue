@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
                 class="single-tab"
                 :data-tab-path="tab.path"
                 :tab="tab"
-                :closeable="!(tab.path === '/home' && navTabStore.cachedTabs.length === 1)"
+                :closeable="!(tab.path === navTabStore.homeTabPath && navTabStore.cachedTabs.length === 1)"
                 @tab-click="tabClick"
                 @tab-close="navTabStore.tabsRemove"
             />

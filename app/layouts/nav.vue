@@ -66,7 +66,7 @@ watch(menuCollapse, () => {
                                     <span>刷新当前</span>
                                 </el-dropdown-item>
                                 <el-dropdown-item
-                                    :disabled="navTabStore.cachedTabs.length <= 1 && route.path === '/home'"
+                                    :disabled="navTabStore.cachedTabs.length <= 1 && route.path === navTabStore.homeTabPath"
                                     @click="navTabStore.tabsRemove(route)"
                                 >
                                     <Icon name="mdi:close" class="mr-1" />
@@ -85,7 +85,7 @@ watch(menuCollapse, () => {
                                     <span>关闭右侧</span>
                                 </el-dropdown-item>
                                 <el-dropdown-item
-                                    :disabled="navTabStore.cachedTabs.length <= 1 && route.path === '/home'"
+                                    :disabled="navTabStore.cachedTabs.length <= 1 && route.path === navTabStore.homeTabPath"
                                     divided
                                     @click="navTabStore.tabsRemoveAll()"
                                 >
