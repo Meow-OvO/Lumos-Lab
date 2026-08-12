@@ -26,9 +26,9 @@ const copy = async (copyContent: string | number = props.copyContent) => {
 </script>
 
 <template>
-    <Icon v-if="copyStatus === 'normal'" class="clip-icon cursor-pointer" name="tabler:copy-filled" @click="() => copy()" />
-    <Icon v-if="copyStatus === 'clicked'" class="clip-icon" name="el:ok" @click="() => copy()" />
-    <Icon v-if="copyStatus === 'error'" class="clip-icon" name="icon-park-solid:error" @click="() => copy()" />
+    <Icon v-show="copyStatus === 'normal'" class="clip-icon cursor-pointer" name="tabler:copy-filled" @click="() => copy()" />
+    <Icon v-show="copyStatus === 'clicked'" class="clip-icon" name="el:ok" @click="() => copy()" />
+    <Icon v-show="copyStatus === 'error'" class="clip-icon" name="icon-park-solid:error" @click="() => copy()" />
 </template>
 
 <style scoped>
