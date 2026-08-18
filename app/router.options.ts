@@ -39,6 +39,12 @@ export const navRoutes = [
         name: "amap",
         meta: { layout: "nav", title: "高德地图", icon: "famicons:paper-plane-outline" },
         component: () => import("@/views/amap/index.vue")
+    },
+    {
+        path: "/lakelib",
+        name: "lakelib",
+        meta: { layout: "nav", title: "Lake Editor", icon: "material-symbols:edit-square-outline" },
+        component: () => import("@/views/lakelib/index.vue")
     }
 ]
 
