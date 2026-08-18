@@ -1,7 +1,7 @@
 <template>
     <el-row align="middle" justify="center">
-        <span v-if="!showOriginal">{{ maskedPhone }}</span>
-        <span v-else>{{ rawPhone }}</span>
+        <span v-show="!showOriginal">{{ maskedPhone }}</span>
+        <span v-show="showOriginal">{{ rawPhone }}</span>
 
         <Icon @click="toggleVisibility" :name="showOriginal ? 'mdi:eye-off' : 'mdi:eye'" size="16" class="cursor-pointer ml-1" />
     </el-row>
