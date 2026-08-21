@@ -13,7 +13,6 @@ declare global {
   const lo_isUndefined: typeof import('lodash-es').isUndefined
   const lo_omit: typeof import('lodash-es').omit
   const lo_omitBy: typeof import('lodash-es').omitBy
-  const lo_pick: typeof import('lodash-es').pick
   const lo_random: typeof import('lodash-es').random
   const lo_set: typeof import('lodash-es').set
   const lo_throttle: typeof import('lodash-es').throttle
