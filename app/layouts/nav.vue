@@ -4,6 +4,7 @@ import { navRoutes } from "@/router.options"
 
 const navTabStore = useNavTabStore()
 const route = useRoute()
+const router = useRouter()
 
 const menuCollapse = ref(false)
 
@@ -46,7 +47,11 @@ watch(menuCollapse, () => {
                         <el-icon size="24px" v-if="menuCollapse" @click="menuCollapse = false"><Expand /></el-icon>
                     </el-row>
 
-                    <full-screen-button></full-screen-button>
+                    <el-row>
+                        <full-screen-button></full-screen-button>
+
+                        <Icon name="material-symbols:logout-rounded" class="ml-4 cursor-pointer" :size="20" @click="router.push('/')" />
+                    </el-row>
                 </el-row>
             </el-header>
 
