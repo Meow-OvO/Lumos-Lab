@@ -3,6 +3,7 @@ import "lakelib/lib/lake.css"
 // import mapPinIcon from "../assets/icons/map-pin.svg"
 // import handWavingIcon from "../assets/icons/hand-waving.svg"
 import { Editor, Toolbar, getContentRules, ToolbarItem, DropdownMenuItem, MentionItem, SlashItem, icons } from "lakelib"
+import { ref, shallowRef } from "vue"
 
 // These emojis are sourced from Fluent Emoji.
 // https://github.com/microsoft/fluentui-emoji
@@ -250,6 +251,48 @@ const googleMaps: ToolbarItem = {
     }
 }
 
+const base64Image: ToolbarItem = {
+    name: "base64Image",
+    type: "button",
+    icon: icons.get("image"),
+    tooltip: "Insert image as Base64",
+    onClick: editor => {
+        const input = document.createElement("input")
+        input.type = "file"
+        input.accept = "image/*"
+        input.multiple = true
+        input.onchange = async () => {
+            const files = Array.from(input.files || [])
+            input.remove()
+
+            for (const file of files) {
+                const url = await new Promise<string>((resolve, reject) => {
+                    const reader = new FileReader()
+                    reader.onload = () => {
+                        if (typeof reader.result === "string") {
+                            resolve(reader.result)
+                        } else {
+                            reject(new Error("Cannot read image as Base64."))
+                        }
+                    }
+                    reader.onerror = () => reject(reader.error || new Error("Cannot read image."))
+                    reader.readAsDataURL(file)
+                })
+
+                editor.command.execute("image", {
+                    url,
+                    status: "done",
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                    lastModified: file.lastModified
+                })
+            }
+        }
+        input.click()
+    }
+}
+
 // const helloWorld: ToolbarItem = {
 //     name: "helloWorld",
 //     type: "button",
@@ -311,7 +354,7 @@ const toolbarItems = [
     "decreaseIndent",
     "|",
     "link",
-    "image",
+    base64Image,
     "media",
     "file",
     emoji,
