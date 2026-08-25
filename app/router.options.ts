@@ -43,7 +43,7 @@ export const navRoutes = [
     {
         path: "/lakelib",
         name: "lakelib",
-        meta: { layout: "nav", title: "Lake Editor", icon: "material-symbols:edit-square-outline" },
+        meta: { layout: "nav", title: "LakeLib", icon: "material-symbols:edit-square-outline" },
         component: () => import("@/views/lakelib/index.vue")
     }
 ]
