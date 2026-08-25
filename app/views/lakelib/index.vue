@@ -430,6 +430,8 @@ const mentionItems: MentionItem[] = [
 const contentRules = getContentRules() as any
 contentRules.span.style["line-height"] = /^[^"]+$/
 
+const { height: editorHeight } = useFitHeight({ target: ".lake-editor .lake-container", bottomSpace: 34 })
+
 onMounted(() => {
     const toolbar = new Toolbar({
         root: ".lake-toolbar-root",
@@ -513,7 +515,14 @@ onMounted(() => {
 <template>
     <div class="p-3">
         <el-card>
-            <div class="lake-editor">
+            <el-alert
+                title="lakelib 是一个样式很漂亮的富文本编辑器 , 但是使用过程中 , 发现获取和回显html的方式不够直观 , 且存在图片回写后无法编辑等bug , 因此不推荐使用"
+                type="info"
+                effect="dark"
+                :closable="false"
+            />
+
+            <div class="lake-editor mt-3">
                 <div class="lake-toolbar-root"></div>
                 <div class="lake-root"></div>
             </div>
@@ -533,7 +542,7 @@ onMounted(() => {
     /* width: 460px; */
 
     :deep(.lake-container) {
-        height: 420px;
+        height: v-bind(editorHeight);
         border-top: 1px solid #dcdfe6;
         overflow: auto;
     }

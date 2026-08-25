@@ -9,6 +9,7 @@ let editor = null
 let toolbar = null
 
 const valueHtml = ref("")
+const { height: editorHeight } = useFitHeight({ target: editorContainerRef, bottomSpace: 34 })
 
 onMounted(async () => {
     const { createEditor, createToolbar } = await import("@wangeditor/editor")
@@ -68,7 +69,7 @@ onBeforeUnmount(() => {
 }
 
 .editor-container {
-    height: 500px;
+    height: v-bind(editorHeight);
     overflow-y: hidden;
 }
 </style>
