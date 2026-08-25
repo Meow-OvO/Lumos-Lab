@@ -45,6 +45,12 @@ export const navRoutes = [
         name: "lakelib",
         meta: { layout: "nav", title: "LakeLib", icon: "material-symbols:edit-square-outline" },
         component: () => import("@/views/lakelib/index.vue")
+    },
+    {
+        path: "/wangeditor",
+        name: "wangeditor",
+        meta: { layout: "nav", title: "WangEditor", icon: "material-symbols:edit-note" },
+        component: () => import("@/views/wangeditor/index.vue")
     }
 ]
 
