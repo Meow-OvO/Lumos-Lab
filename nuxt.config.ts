@@ -2,6 +2,9 @@
 
 import dayjs from "dayjs"
 
+const getLodashAutoImports = (methods: string[]) => methods.map(method => [method, `lo_${method}`])
+const lodashAutoImports = ["cloneDeep", "debounce", "throttle", "get", "set", "omit", "omitBy", "isUndefined", "groupBy", "random"]
+
 export default defineNuxtConfig({
     compatibilityDate: "2026-06-11",
     ssr: false,
@@ -18,22 +21,7 @@ export default defineNuxtConfig({
             "unplugin-auto-import/nuxt",
             {
                 dts: "./types/lodash-global.d.ts",
-                imports: [
-                    {
-                        "lodash-es": [
-                            ["cloneDeep", "lo_cloneDeep"],
-                            ["debounce", "lo_debounce"],
-                            ["throttle", "lo_throttle"],
-                            ["get", "lo_get"],
-                            ["set", "lo_set"],
-                            ["omit", "lo_omit"],
-                            ["omitBy", "lo_omitBy"],
-                            ["isUndefined", "lo_isUndefined"],
-                            ["groupBy", "lo_groupBy"],
-                            ["random", "lo_random"]
-                        ]
-                    }
-                ]
+                imports: [{ "lodash-es": getLodashAutoImports(lodashAutoImports) }]
             }
         ]
     ],
@@ -53,7 +41,8 @@ export default defineNuxtConfig({
                 "@vue/devtools-kit",
                 "dayjs", // CJS
                 "dayjs/plugin/*.js",
-                "echarts"
+                "echarts",
+                "@wangeditor/editor"
             ]
         }
     }
