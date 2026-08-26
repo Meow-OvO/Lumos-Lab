@@ -1,10 +1,12 @@
 type FitHeightTarget = string | Ref<HTMLElement | null> | HTMLElement | null
+type FitHeightObserveTarget = "window" | "target" | "parent"
 
 export interface UseFitHeightOptions {
     target?: FitHeightTarget
     topSpace?: number
     bottomSpace?: number
     defaultHeight?: number | string
+    observe?: boolean | FitHeightObserveTarget[]
 }
 
 interface UseFitHeightReturn {
@@ -15,12 +17,14 @@ interface UseFitHeightReturn {
 const formatHeight = (height: number | string): string => (typeof height === "number" ? `${height}px` : height)
 
 export const useFitHeight = (options: UseFitHeightOptions): UseFitHeightReturn => {
-    const { target, topSpace, bottomSpace, defaultHeight = 500 } = options
+    const { target, topSpace, bottomSpace, defaultHeight = 500, observe = true } = options
 
     const fallbackHeight = formatHeight(defaultHeight)
     const height = ref(fallbackHeight)
     let resizeObserver: ResizeObserver | null = null
     let frameId: number | null = null
+
+    const shouldObserve = (observeTarget: FitHeightObserveTarget) => observe === true || (Array.isArray(observe) && observe.includes(observeTarget))
 
     const getTargetElement = (): HTMLElement | null => {
         if (!target || typeof document === "undefined") return null
@@ -76,9 +80,11 @@ export const useFitHeight = (options: UseFitHeightOptions): UseFitHeightReturn =
         if (!targetEl) return
 
         resizeObserver = new ResizeObserver(scheduleCalcHeight)
-        resizeObserver.observe(targetEl)
+        if (shouldObserve("target")) {
+            resizeObserver.observe(targetEl)
+        }
 
-        if (targetEl.parentElement) {
+        if (shouldObserve("parent") && targetEl.parentElement) {
             resizeObserver.observe(targetEl.parentElement)
         }
     }
@@ -89,7 +95,9 @@ export const useFitHeight = (options: UseFitHeightOptions): UseFitHeightReturn =
             bindResizeObserver()
         })
 
-        window.addEventListener("resize", scheduleCalcHeight)
+        if (shouldObserve("window")) {
+            window.addEventListener("resize", scheduleCalcHeight)
+        }
     })
 
     onBeforeUnmount(() => {
