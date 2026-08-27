@@ -98,6 +98,7 @@ onUnmounted(() => {
                     element-loading-text="✨正在加载..."
                     :data="currentPageTableData"
                     border
+                    stripe
                     class="absolute inset-0"
                     height="100%"
                     show-overflow-tooltip
