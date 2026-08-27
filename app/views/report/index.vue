@@ -70,7 +70,7 @@ onMounted(() => {
     // setupWorker()
     // worker.postMessage({ type: "start", total: totalCount })
 
-    startWorker(1000, 2000)
+    startWorker(100, 300)
 })
 
 onUnmounted(() => {
