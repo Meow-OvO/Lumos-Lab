@@ -11,7 +11,7 @@ const props = defineProps({
 
 <template>
     <div class="tab-item" :class="{ active: props.tab?.path === route.path, 'tab-item-hover': props.closeable }" @click="emits('tabClick', tab)">
-        <Icon v-if="props.tab?.meta.menu?.icon" :name="String(props.tab.meta.menu.icon)" class="page-icon" size="14" />
+        <Icon v-if="props.tab?.meta.menu?.icon" :name="props.tab.meta.menu.icon" class="page-icon" size="14" />
 
         <span class="leading-none">{{ props.tab?.meta.menu?.label }}</span>
 
@@ -45,11 +45,15 @@ const props = defineProps({
 
 .page-icon {
     opacity: 1;
+    width: 14px;
+    height: 14px;
 }
 
 .close-icon {
     opacity: 0;
     transition: opacity 0.3s ease;
+    width: 12px;
+    height: 12px;
 }
 
 .tab-item-hover:hover .close-icon {
