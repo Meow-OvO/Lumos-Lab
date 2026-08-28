@@ -70,6 +70,6 @@ export const useNavTabStore = defineStore(
         return { homeTabPath, cachedTabs, hasTabsLeft, hasTabsRight, tabsAdd, tabsRemove, tabsRemoveAll, tabsRemoveOthers, tabsRemoveLeft, tabsRemoveRight }
     },
     {
-        persist: { pick: ["cachedTabs"] }
+        persist: { storage: piniaPluginPersistedstate.localStorage(), pick: ["cachedTabs"] }
     }
 )
