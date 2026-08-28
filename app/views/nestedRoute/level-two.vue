@@ -12,7 +12,7 @@ const siblingRoutes = [
 
 <template>
     <div class="mt-4 border-l-2 border-green-500 pl-4">
-        <div>当前是{{ route.meta.menu?.label }}</div>
+        <div>当前是{{ route.meta.title }}</div>
         <el-space wrap class="mt-3">
             <el-button
                 v-for="siblingRoute in siblingRoutes"

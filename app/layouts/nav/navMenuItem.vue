@@ -17,8 +17,6 @@ const getPath = (path: string) => {
 }
 
 interface MenuMeta {
-    label?: string
-    icon?: string
     visible?: boolean
 }
 
@@ -32,16 +30,16 @@ const visibleMenuRoutes = computed(() => props.routes.filter(isMenuVisible))
     <template v-for="route in visibleMenuRoutes" :key="getPath(route.path)">
         <el-sub-menu v-if="hasVisibleChildren(route)" :index="getPath(route.path)">
             <template #title>
-                <el-icon v-if="getMenu(route)?.icon"><Icon :name="getMenu(route)?.icon || ''" /></el-icon>
-                <span>{{ getMenu(route)?.label || route.name }}</span>
+                <el-icon v-if="route.meta?.icon"><Icon :name="String(route.meta.icon)" /></el-icon>
+                <span>{{ route.meta?.title || route.name }}</span>
             </template>
 
             <navMenuItem :routes="route.children || []" :parent-path="getPath(route.path)" />
         </el-sub-menu>
 
         <el-menu-item v-else :index="getPath(route.path)">
-            <el-icon v-if="getMenu(route)?.icon"><Icon :name="getMenu(route)?.icon || ''" /></el-icon>
-            <span>{{ getMenu(route)?.label || route.name }}</span>
+            <el-icon v-if="route.meta?.icon"><Icon :name="String(route.meta.icon)" /></el-icon>
+            <span>{{ route.meta?.title || route.name }}</span>
         </el-menu-item>
     </template>
 </template>
