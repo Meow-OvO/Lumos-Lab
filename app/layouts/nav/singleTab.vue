@@ -3,10 +3,7 @@ const route = useRoute()
 
 const emits = defineEmits(["tabClick", "tabClose"])
 
-const props = defineProps({
-    tab: Object,
-    closeable: { type: Boolean, default: true }
-})
+const props = defineProps({ tab: Object, closeable: { type: Boolean, default: true } })
 </script>
 
 <template>
