@@ -53,6 +53,38 @@ export const navRoutes = [
         meta: { layout: "nav", menu: { label: "WangEditor", icon: "material-symbols:edit-note" } },
         component: () => import("@/views/wangeditor/index.vue")
     },
+
+    // {
+    //     path: "/crud",
+    //     name: "crud",
+    //     meta: { layout: "nav", menu: { label: "CRUD", icon: "mdi:database-edit-outline" } },
+    //     component: () => import("@/views/crud/list.vue")
+    // },
+    // {
+    //     path: "/crud/add",
+    //     meta: { layout: "nav", menu: { label: "CRUD新增", icon: "mdi:plus", visible: false, activePath: "/crud" } },
+    //     component: () => import("@/views/crud/add.vue")
+    // },
+
+    {
+        path: "/crud",
+        meta: { layout: "nav", menu: { label: "CRUD", icon: "mdi:database-edit-outline" } },
+        children: [
+            {
+                path: "",
+                name: "crud",
+                meta: { menu: { label: "CRUD", icon: "mdi:database-edit-outline", visible: false } },
+                component: () => import("@/views/crud/list.vue")
+            },
+            {
+                path: "add",
+                name: "crudAdd",
+                meta: { menu: { label: "CRUD新增", visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/add.vue")
+            }
+        ]
+    },
+
     {
         path: "/nestedRoute",
         name: "nestedRoute",
