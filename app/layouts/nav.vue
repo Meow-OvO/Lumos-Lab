@@ -1,5 +1,6 @@
 <script setup>
 import navTabs from "./nav/navTabs.vue"
+import navMenuItem from "./nav/navMenuItem.vue"
 import { navRoutes } from "@/router.options"
 
 const navTabStore = useNavTabStore()
@@ -29,11 +30,8 @@ watch(menuCollapse, () => {
             </div>
             <div class="flex-1">
                 <el-scrollbar :class="menuCollapseing && 'menu-scrollbar-transition'" :height="menuCollapse ? 'calc(100vh - 64px)' : 'calc(100vh - 200px)'">
-                    <el-menu class="w-[200px]" :collapse="menuCollapse" router :default-active="$route.path">
-                        <el-menu-item v-for="nav in navRoutes" :index="nav.path">
-                            <el-icon><Icon :name="nav.meta.icon" /></el-icon>
-                            <span>{{ nav.meta.title }}</span>
-                        </el-menu-item>
+                    <el-menu class="w-[200px]" :collapse="menuCollapse" router :default-active="route.path">
+                        <navMenuItem :routes="navRoutes" />
                     </el-menu>
                 </el-scrollbar>
             </div>
@@ -163,13 +161,13 @@ watch(menuCollapse, () => {
     color: #ffffff;
 } */
 
-.el-menu .el-menu-item.is-active {
+.el-menu :deep(.el-menu-item.is-active) {
     background: var(--el-color-primary);
     /* background: linear-gradient(135deg, #3b82f6, #2563eb); */
     color: #ffffff;
 }
 
-.el-menu .el-menu-item.is-active .el-icon {
+.el-menu :deep(.el-menu-item.is-active .el-icon) {
     color: #ffffff;
 }
 

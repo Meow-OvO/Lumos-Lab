@@ -11,11 +11,11 @@ const props = defineProps({
 
 <template>
     <div class="tab-item" :class="{ active: props.tab?.path === route.path, 'tab-item-hover': props.closeable }" @click="emits('tabClick', tab)">
-        <Icon v-if="props.tab?.meta.icon" :name="props.tab?.meta.icon" class="page-icon" size="14"></Icon>
+        <Icon v-if="props.tab?.meta.menu?.icon" :name="String(props.tab.meta.menu.icon)" class="page-icon" size="14" />
 
-        <span class="leading-none">{{ props.tab?.meta.title }}</span>
+        <span class="leading-none">{{ props.tab?.meta.menu?.label }}</span>
 
-        <Icon name="material-symbols:close-rounded" class="close-icon" @click.stop="props.closeable && emits('tabClose', tab)"></Icon>
+        <Icon name="material-symbols:close-rounded" class="close-icon" @click.stop="props.closeable && emits('tabClose', tab)" />
     </div>
 </template>
 
