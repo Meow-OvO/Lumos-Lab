@@ -89,14 +89,14 @@ export const navRoutes = [
             {
                 path: "level-one-2",
                 meta: { menu: { label: "第二级路由 2", icon: "mdi:arrow-down-right" } },
-                component: () => import("@/views/nestedRoute/level-one.vue")
-                // children: [
-                //     {
-                //         path: "level-two-2",
-                //         meta: { menu: { label: "第三级路由 1", icon: "mdi:numeric-2-circle" } },
-                //         component: () => import("@/views/nestedRoute/level-two.vue")
-                //     }
-                // ]
+                component: () => import("@/views/nestedRoute/level-one.vue"),
+                children: [
+                    {
+                        path: "level-two-2",
+                        meta: { menu: { label: "第三级路由 1", icon: "mdi:numeric-2-circle", visible: false, activePath: "/nestedRoute/level-one-2" } },
+                        component: () => import("@/views/nestedRoute/level-two.vue")
+                    }
+                ]
             }
         ]
     }

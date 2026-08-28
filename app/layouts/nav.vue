@@ -8,6 +8,7 @@ const route = useRoute()
 const router = useRouter()
 
 const menuCollapse = ref(false)
+const activeMenuPath = computed(() => route.meta?.menu?.activePath || route.path)
 
 const currentPageActive = ref(true)
 const reloadCurrentPage = () => {
@@ -30,7 +31,7 @@ watch(menuCollapse, () => {
             </div>
             <div class="flex-1">
                 <el-scrollbar :class="menuCollapseing && 'menu-scrollbar-transition'" :height="menuCollapse ? 'calc(100vh - 64px)' : 'calc(100vh - 200px)'">
-                    <el-menu class="w-[200px]" :collapse="menuCollapse" router :default-active="route.path">
+                    <el-menu class="w-[200px]" :collapse="menuCollapse" router :default-active="activeMenuPath">
                         <navMenuItem :routes="navRoutes" />
                     </el-menu>
                 </el-scrollbar>
