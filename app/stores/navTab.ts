@@ -26,6 +26,15 @@ export const useNavTabStore = defineStore(
 
         const tabsAdd = (tab: RouteLocationNormalized) => cachedTabs.value.push(tab)
 
+        const tabsUpdateTitle = (path: string, title: string) => {
+            const targetTab = cachedTabs.value.find(tab => tab.path === path)
+            if (!targetTab) return
+
+            targetTab.meta = { ...targetTab.meta, title }
+        }
+
+        const tabsUpdateCurrentTitle = (title: string) => tabsUpdateTitle(currentRoute.value.path, title)
+
         // const tabsRemove = (tab: RouteLocationNormalized) => {
         //     const index = cachedTabs.value.findIndex(t => t.path === tab.path)
         //     if (index !== -1) cachedTabs.value.splice(index, 1)
@@ -67,7 +76,20 @@ export const useNavTabStore = defineStore(
             router.push(homeTab)
         }
 
-        return { homeTabPath, cachedTabs, hasTabsLeft, hasTabsRight, tabsAdd, tabsRemove, tabsRemoveAll, tabsRemoveOthers, tabsRemoveLeft, tabsRemoveRight }
+        return {
+            homeTabPath,
+            cachedTabs,
+            hasTabsLeft,
+            hasTabsRight,
+            tabsAdd,
+            tabsRemove,
+            tabsRemoveAll,
+            tabsRemoveOthers,
+            tabsRemoveLeft,
+            tabsRemoveRight,
+            tabsUpdateTitle,
+            tabsUpdateCurrentTitle
+        }
     },
     {
         persist: { storage: piniaPluginPersistedstate.localStorage(), pick: ["cachedTabs"] }
