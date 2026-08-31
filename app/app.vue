@@ -2,7 +2,7 @@
     <!-- <NuxtRouteAnnouncer /> -->
     <!-- <NuxtWelcome /> -->
     <NuxtLayout :name="layoutName">
-        <NuxtPage :keepalive="{ include: keepaliveTabsList }" />
+        <NuxtPage :page-key="route => route.path" :keepalive="{ include: keepaliveTabsList }" />
 
         <NuxtLoadingIndicator />
     </NuxtLayout>

@@ -80,7 +80,13 @@ export const navRoutes = [
                 path: "add",
                 name: "crudAdd",
                 meta: { title: "CRUD新增", menu: { visible: false, activePath: "/crud" } },
-                component: () => import("@/views/crud/add.vue")
+                component: () => import("@/views/crud/edit.vue")
+            },
+            {
+                path: "edit/:id",
+                name: "crudEdit",
+                meta: { title: "CRUD编辑", menu: { visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/edit.vue")
             }
         ]
     },
