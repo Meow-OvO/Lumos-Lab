@@ -1,6 +1,5 @@
 html,
 body {
-    /* background-color: #eff1f4; */
     background-color: #f6f8fc;
     font-family: Inter, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
 }
@@ -11,7 +10,6 @@ body {
     box-sizing: border-box;
 }
 
-/* 2. 移除默认外边距，让你从零开始控制 */
 * {
     margin: 0;
 }
