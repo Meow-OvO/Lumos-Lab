@@ -10,13 +10,13 @@ export default defineNuxtConfig({
     ssr: false,
     devtools: { enabled: true },
     modules: [
-        "@element-plus/nuxt",
+        "@nuxtjs/tailwindcss",
         "@pinia/nuxt",
         "pinia-plugin-persistedstate/nuxt",
-        "@nuxtjs/tailwindcss",
         "@hypernym/nuxt-anime",
         "@nuxt/icon",
         "@formkit/auto-animate",
+        "@element-plus/nuxt",
         [
             "unplugin-auto-import/nuxt",
             {
@@ -30,7 +30,12 @@ export default defineNuxtConfig({
     app: { head: { title: "Lumos Lab" }, baseURL: "/Lumos-Lab/" },
     css: ["@/assets/style/index.css", "ol/ol.css"],
     runtimeConfig: { public: { buildTime: dayjs().format("YYYY-MM-DD HH:mm:ss") } },
-    tailwindcss: { config: { content: ["./app/views/**/*.{vue,js,ts}"] } },
+    tailwindcss: {
+        config: {
+            content: ["./app/views/**/*.{vue,js,ts}"],
+            corePlugins: { preflight: false }
+        }
+    },
 
     vite: {
         optimizeDeps: {
@@ -42,6 +47,7 @@ export default defineNuxtConfig({
                 "dayjs", // CJS
                 "dayjs/plugin/*.js",
                 "echarts",
+                "lakelib",
                 "@wangeditor/editor"
             ]
         }

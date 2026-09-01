@@ -16,11 +16,7 @@ const typeOptions = [
     { label: "问答", value: "question" }
 ]
 
-const typeTextMap: Record<ListItem["type"], string> = {
-    notice: "通知",
-    article: "文章",
-    question: "问答"
-}
+const typeTextMap: Record<ListItem["type"], string> = { notice: "通知", article: "文章", question: "问答" }
 
 const tableData = ref<ListItem[]>([
     { id: 1, title: "系统升级通知", content: "平台将在周五晚间进行例行维护。", type: "notice" },
@@ -37,20 +33,11 @@ const tableData = ref<ListItem[]>([
     { id: 12, title: "分页大小选择", content: "用户可以按需要切换每页展示数量。", type: "question" }
 ])
 
-const queryForm = reactive({
-    keyword: "",
-    type: ""
-})
+const queryForm = reactive({ keyword: "", type: "" })
 
-const activeQuery = reactive({
-    keyword: "",
-    type: ""
-})
+const activeQuery = reactive({ keyword: "", type: "" })
 
-const pagination = reactive({
-    currentPage: 1,
-    pageSize: 5
-})
+const pagination = reactive({ currentPage: 1, pageSize: 5 })
 
 const filteredData = computed(() => {
     const keyword = activeQuery.keyword.trim().toLowerCase()
@@ -116,7 +103,7 @@ const goEdit = (row: unknown) => {
         <el-row class="content-container flex-col">
             <el-custom-card-title>CRUD列表</el-custom-card-title>
 
-            <el-form :model="queryForm" inline class="query-form">
+            <el-form :model="queryForm" inline>
                 <el-form-item label="关键词">
                     <el-input v-model="queryForm.keyword" clearable placeholder="请输入标题或内容" @keyup.enter="handleSearch" />
                 </el-form-item>
@@ -200,15 +187,6 @@ const goEdit = (row: unknown) => {
 <style scoped>
 .content-container {
     height: calc(100vh - 166px);
-}
-
-.query-form {
-    /* width: 100%; */
-    /* padding: 16px 16px 0; */
-    /* margin-bottom: 16px; */
-    /* background: #fff; */
-    /* border: 1px solid var(--el-border-color-light); */
-    /* border-radius: 4px; */
 }
 
 .type-select {
