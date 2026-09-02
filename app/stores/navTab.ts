@@ -11,6 +11,18 @@ export const useNavTabStore = defineStore(
         const currentRoute = computed(() => router.currentRoute.value)
 
         const cachedTabs = ref<RouteLocationNormalized[]>([])
+        const keepAliveNameList = ref<string[]>([])
+
+        const syncKeepAliveNameList = (tabs: RouteLocationNormalized[]) => {
+            keepAliveNameList.value.splice(0, keepAliveNameList.value.length)
+
+            tabs.forEach(tab => {
+                const name = tab.name
+                if (typeof name !== "string" || !name) return
+
+                if (!keepAliveNameList.value.includes(name)) keepAliveNameList.value.push(name)
+            })
+        }
 
         // 判断当前页左侧是否有标签
         const hasTabsLeft = computed(() => {
@@ -24,7 +36,13 @@ export const useNavTabStore = defineStore(
             return index !== -1 && index < cachedTabs.value.length - 1
         })
 
-        const tabsAdd = (tab: RouteLocationNormalized) => cachedTabs.value.push(tab)
+        const tabsAdd = (tab: RouteLocationNormalized) => {
+            const repeatedTab = cachedTabs.value.find(t => t.path === tab.path)
+            if (repeatedTab) return
+
+            cachedTabs.value.push(tab)
+            syncKeepAliveNameList(cachedTabs.value)
+        }
 
         const tabsUpdateTitle = (path: string, title: string) => {
             const targetTab = cachedTabs.value.find(tab => tab.path === path)
@@ -54,31 +72,48 @@ export const useNavTabStore = defineStore(
             }
 
             cachedTabs.value.splice(index, 1)
+            syncKeepAliveNameList(cachedTabs.value)
 
             if (isCurrent && targetPath) router.push(targetPath)
         }
 
-        const tabsRemoveOthers = () => (cachedTabs.value = cachedTabs.value.filter(t => t.path === currentRoute.value.path))
+        const tabsRemoveOthers = () => {
+            const currentPath = currentRoute.value.path
+            const index = cachedTabs.value.findIndex(t => t.path === currentPath)
+
+            if (index === -1) return
+
+            cachedTabs.value.splice(0, cachedTabs.value.length, cachedTabs.value[index])
+            syncKeepAliveNameList(cachedTabs.value)
+        }
 
         const tabsRemoveLeft = () => {
             const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
-            if (index !== -1) cachedTabs.value = cachedTabs.value.slice(index)
+            if (index !== -1) {
+                cachedTabs.value.splice(0, index)
+                syncKeepAliveNameList(cachedTabs.value)
+            }
         }
 
         const tabsRemoveRight = () => {
             const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
-            if (index !== -1) cachedTabs.value = cachedTabs.value.slice(0, index + 1)
+            if (index !== -1) {
+                cachedTabs.value.splice(index + 1)
+                syncKeepAliveNameList(cachedTabs.value)
+            }
         }
 
         const tabsRemoveAll = () => {
             const homeTab = router.resolve(homeTabPath.value) as RouteLocationNormalized
-            cachedTabs.value = [homeTab]
+            cachedTabs.value.splice(0, cachedTabs.value.length, homeTab)
+            syncKeepAliveNameList(cachedTabs.value)
             router.push(homeTab)
         }
 
         return {
             homeTabPath,
             cachedTabs,
+            keepAliveNameList,
             hasTabsLeft,
             hasTabsRight,
             tabsAdd,
@@ -92,6 +127,6 @@ export const useNavTabStore = defineStore(
         }
     },
     {
-        persist: { storage: piniaPluginPersistedstate.localStorage(), pick: ["cachedTabs"] }
+        persist: { storage: piniaPluginPersistedstate.localStorage(), pick: ["cachedTabs", "keepAliveNameList"] }
     }
 )
