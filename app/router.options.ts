@@ -95,55 +95,55 @@ export const navRoutes = [
                 component: () => import("@/views/crud/edit.vue")
             }
         ]
-    },
-
-    {
-        path: "/nestedRoute",
-        name: "nestedRoute",
-        meta: { layout: "nav", title: "多级路由", icon: "mdi:source-branch" },
-        component: () => import("@/views/nestedRoute/index.vue"),
-        children: [
-            {
-                path: "level-one",
-                meta: { title: "第二级路由", icon: "mdi:arrow-down-right" },
-                component: () => import("@/views/nestedRoute/level-one.vue"),
-                children: [
-                    {
-                        path: "level-two",
-                        meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle" },
-                        component: () => import("@/views/nestedRoute/level-two.vue")
-                    },
-                    {
-                        path: "level-three",
-                        meta: { title: "第三级路由 2", icon: "mdi:numeric-3-circle" },
-                        component: () => import("@/views/nestedRoute/level-two.vue")
-                    },
-                    {
-                        path: "level-four",
-                        meta: { title: "第三级路由 3", icon: "mdi:numeric-4-circle", menu: { visible: false } },
-                        component: () => import("@/views/nestedRoute/level-two.vue")
-                    },
-                    {
-                        path: "level-five",
-                        meta: { title: "第三级路由 4", icon: "mdi:numeric-5-circle" },
-                        component: () => import("@/views/nestedRoute/level-two.vue")
-                    }
-                ]
-            },
-            {
-                path: "level-one-2",
-                meta: { title: "第二级路由 2", icon: "mdi:arrow-down-right" },
-                component: () => import("@/views/nestedRoute/level-one.vue"),
-                children: [
-                    {
-                        path: "level-two-2",
-                        meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle", menu: { visible: false, activePath: "/nestedRoute/level-one-2" } },
-                        component: () => import("@/views/nestedRoute/level-two.vue")
-                    }
-                ]
-            }
-        ]
     }
+
+    // {
+    //     path: "/nestedRoute",
+    //     name: "nestedRoute",
+    //     meta: { layout: "nav", title: "多级路由", icon: "mdi:source-branch" },
+    //     component: () => import("@/views/nestedRoute/index.vue"),
+    //     children: [
+    //         {
+    //             path: "level-one",
+    //             meta: { title: "第二级路由", icon: "mdi:arrow-down-right" },
+    //             component: () => import("@/views/nestedRoute/level-one.vue"),
+    //             children: [
+    //                 {
+    //                     path: "level-two",
+    //                     meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle" },
+    //                     component: () => import("@/views/nestedRoute/level-two.vue")
+    //                 },
+    //                 {
+    //                     path: "level-three",
+    //                     meta: { title: "第三级路由 2", icon: "mdi:numeric-3-circle" },
+    //                     component: () => import("@/views/nestedRoute/level-two.vue")
+    //                 },
+    //                 {
+    //                     path: "level-four",
+    //                     meta: { title: "第三级路由 3", icon: "mdi:numeric-4-circle", menu: { visible: false } },
+    //                     component: () => import("@/views/nestedRoute/level-two.vue")
+    //                 },
+    //                 {
+    //                     path: "level-five",
+    //                     meta: { title: "第三级路由 4", icon: "mdi:numeric-5-circle" },
+    //                     component: () => import("@/views/nestedRoute/level-two.vue")
+    //                 }
+    //             ]
+    //         },
+    //         {
+    //             path: "level-one-2",
+    //             meta: { title: "第二级路由 2", icon: "mdi:arrow-down-right" },
+    //             component: () => import("@/views/nestedRoute/level-one.vue"),
+    //             children: [
+    //                 {
+    //                     path: "level-two-2",
+    //                     meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle", menu: { visible: false, activePath: "/nestedRoute/level-one-2" } },
+    //                     component: () => import("@/views/nestedRoute/level-two.vue")
+    //                 }
+    //             ]
+    //         }
+    //     ]
+    // }
 ]
 
 const routesConfig = [...baseRoutes, ...navRoutes]
