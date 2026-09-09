@@ -90,11 +90,11 @@ const goAdd = () => router.push("/crud/add")
 const goAddMultiple = () => router.push(`/crud/add/${Date.now()}`)
 const goView = (row: unknown) => {
     const target = getListItem(row)
-    router.push(`/crud/edit?id=${target.id}&mode=view`)
+    router.push(`/crud/view/${target.id}`)
 }
 const goEdit = (row: unknown) => {
     const target = getListItem(row)
-    router.push(`/crud/edit?id=${target.id}`)
+    router.push(`/crud/edit/${target.id}`)
 }
 </script>
 
