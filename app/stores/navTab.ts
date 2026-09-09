@@ -2,6 +2,13 @@ import type { RouteLocationNormalized } from "vue-router"
 
 // import { navRoutes } from "@/router.options"
 
+export interface NavTab {
+    path: string
+    name?: string
+    title?: string
+    icon?: string
+}
+
 export const useNavTabStore = defineStore(
     "navTabStore",
     () => {
@@ -10,10 +17,17 @@ export const useNavTabStore = defineStore(
         const router = useRouter()
         const currentRoute = computed(() => router.currentRoute.value)
 
-        const cachedTabs = ref<RouteLocationNormalized[]>([])
+        const cachedTabs = ref<NavTab[]>([])
         const keepAliveNameList = ref<string[]>([])
 
-        const syncKeepAliveNameList = (tabs: RouteLocationNormalized[]) => {
+        const createNavTab = (route: RouteLocationNormalized): NavTab => ({
+            path: route.path,
+            name: typeof route.name === "string" ? route.name : undefined,
+            title: typeof route.meta.title === "string" ? route.meta.title : undefined,
+            icon: typeof route.meta.icon === "string" ? route.meta.icon : undefined
+        })
+
+        const syncKeepAliveNameList = (tabs: NavTab[]) => {
             keepAliveNameList.value.splice(0, keepAliveNameList.value.length)
 
             tabs.forEach(tab => {
@@ -36,11 +50,11 @@ export const useNavTabStore = defineStore(
             return index !== -1 && index < cachedTabs.value.length - 1
         })
 
-        const tabsAdd = (tab: RouteLocationNormalized) => {
-            const repeatedTab = cachedTabs.value.find(t => t.path === tab.path)
+        const tabsAdd = (route: RouteLocationNormalized) => {
+            const repeatedTab = cachedTabs.value.find(t => t.path === route.path)
             if (repeatedTab) return
 
-            cachedTabs.value.push(tab)
+            cachedTabs.value.push(createNavTab(route))
             syncKeepAliveNameList(cachedTabs.value)
         }
 
@@ -48,7 +62,7 @@ export const useNavTabStore = defineStore(
             const targetTab = cachedTabs.value.find(tab => tab.path === path)
             if (!targetTab) return
 
-            targetTab.meta = { ...targetTab.meta, title }
+            targetTab.title = title
         }
 
         const tabsUpdateCurrentTitle = (title: string) => tabsUpdateTitle(currentRoute.value.path, title)
@@ -58,7 +72,7 @@ export const useNavTabStore = defineStore(
         //     if (index !== -1) cachedTabs.value.splice(index, 1)
         // }
 
-        const tabsRemove = (tab: RouteLocationNormalized) => {
+        const tabsRemove = (tab: Pick<NavTab, "path">) => {
             const index = cachedTabs.value.findIndex(t => t.path === tab.path)
             if (index === -1) return
 
@@ -83,7 +97,10 @@ export const useNavTabStore = defineStore(
 
             if (index === -1) return
 
-            cachedTabs.value.splice(0, cachedTabs.value.length, cachedTabs.value[index])
+            const currentTab = cachedTabs.value[index]
+            if (!currentTab) return
+
+            cachedTabs.value.splice(0, cachedTabs.value.length, currentTab)
             syncKeepAliveNameList(cachedTabs.value)
         }
 
@@ -105,7 +122,7 @@ export const useNavTabStore = defineStore(
 
         const tabsRemoveAll = () => {
             const homeTab = router.resolve(homeTabPath.value) as RouteLocationNormalized
-            cachedTabs.value.splice(0, cachedTabs.value.length, homeTab)
+            cachedTabs.value.splice(0, cachedTabs.value.length, createNavTab(homeTab))
             syncKeepAliveNameList(cachedTabs.value)
             router.push(homeTab)
         }

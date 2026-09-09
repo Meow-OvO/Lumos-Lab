@@ -1,18 +1,23 @@
 <script setup lang="ts">
+import type { NavTab } from "@/stores/navTab"
+
 const route = useRoute()
 
-const emits = defineEmits(["tabClick", "tabClose"])
+const emits = defineEmits<{
+    tabClick: [tab: NavTab]
+    tabClose: [tab: NavTab]
+}>()
 
-const props = defineProps({ tab: Object, closeable: { type: Boolean, default: true } })
+const props = withDefaults(defineProps<{ tab: NavTab; closeable?: boolean }>(), { closeable: true })
 </script>
 
 <template>
-    <div class="tab-item" :class="{ active: props.tab?.path === route.path, 'tab-item-hover': props.closeable }" @click="emits('tabClick', tab)">
-        <Icon v-if="props.tab?.meta?.icon" :name="props.tab?.meta?.icon || ''" class="page-icon" size="14" />
+    <div class="tab-item" :class="{ active: props.tab.path === route.path, 'tab-item-hover': props.closeable }" @click="emits('tabClick', props.tab)">
+        <Icon v-if="props.tab.icon" :name="props.tab.icon" class="page-icon" size="14" />
 
-        <span class="leading-none">{{ props.tab?.meta?.title }}</span>
+        <span class="leading-none">{{ props.tab.title }}</span>
 
-        <Icon name="material-symbols:close-rounded" class="close-icon" @click.stop="props.closeable && emits('tabClose', tab)" />
+        <Icon name="material-symbols:close-rounded" class="close-icon" @click.stop="props.closeable && emits('tabClose', props.tab)" />
     </div>
 </template>
 

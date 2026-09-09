@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RouteLocationNormalized } from "vue-router"
+import type { NavTab } from "@/stores/navTab"
 import singleTab from "./singleTab.vue"
 import { useHorizontalScroll } from "@/composables/useHorizontalScroll"
 
@@ -38,6 +38,8 @@ const findClosestSortBar = (clientX: number, clientY: number): HTMLElement | nul
     if (bars.length === 0) return null
 
     let closestBar = bars[0]
+    if (!closestBar) return null
+
     let minDistance = Infinity
 
     for (const bar of bars) {
@@ -65,6 +67,8 @@ const reorderTabs = () => {
         if (moveIndex === -1) return
 
         const [movedItem] = list.splice(moveIndex, 1)
+        if (!movedItem) return
+
         list.unshift(movedItem)
         return
     }
@@ -76,6 +80,8 @@ const reorderTabs = () => {
     if (moveIndex === -1 || targetIndex === -1 || moveIndex === targetIndex) return
 
     const [movedItem] = list.splice(moveIndex, 1)
+    if (!movedItem) return
+
     const newTargetIndex = moveIndex < targetIndex ? targetIndex - 1 : targetIndex
     list.splice(newTargetIndex + 1, 0, movedItem)
 }
@@ -120,7 +126,7 @@ const resetDragState = () => {
 const onMouseDown = (e: MouseEvent) => {
     const target = e.target as HTMLElement
     const tabElement = target.closest(".single-tab")
-    if (!tabElement) return
+    if (!(tabElement instanceof HTMLElement)) return
 
     startDrag(e, tabElement)
 }
@@ -149,7 +155,7 @@ const onMouseUp = () => {
 
 useHorizontalScroll(containerRef, { speed: 1.5 })
 
-const tabClick = (tab: RouteLocationNormalized) => router.push(tab.path)
+const tabClick = (tab: NavTab) => router.push(tab.path)
 
 onMounted(() => {
     containerRef.value?.addEventListener("mousedown", onMouseDown)
