@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import dayjs from "dayjs"
 interface ListItem {
     id: number
     title: string
@@ -24,20 +25,14 @@ const tableData = ref<ListItem[]>([
     { id: 3, title: "如何重置筛选", content: "点击重置按钮后恢复默认查询条件。", type: "question" },
     { id: 4, title: "数据导入说明", content: "支持按模板批量导入业务数据。", type: "notice" },
     { id: 5, title: "本地分页示例", content: "前端根据查询结果进行分页切片。", type: "article" },
-    { id: 6, title: "删除后分页处理", content: "删除最后一页数据后自动回退页码。", type: "question" },
-    { id: 7, title: "权限配置提醒", content: "菜单权限更新后需要重新登录生效。", type: "notice" },
-    { id: 8, title: "表单校验规则", content: "新增和编辑页面共用基础校验逻辑。", type: "article" },
-    { id: 9, title: "查询条件保留", content: "返回列表时可结合缓存保留筛选状态。", type: "question" },
-    { id: 10, title: "操作日志查看", content: "支持在详情页查看数据变更记录。", type: "notice" },
-    { id: 11, title: "组件命名约定", content: "需要缓存的页面应保持唯一组件名。", type: "article" },
-    { id: 12, title: "分页大小选择", content: "用户可以按需要切换每页展示数量。", type: "question" }
+    { id: 6, title: "删除后分页处理", content: "删除最后一页数据后自动回退页码。", type: "question" }
 ])
 
 const queryForm = reactive({ keyword: "", type: "" })
 
 const activeQuery = reactive({ keyword: "", type: "" })
 
-const pagination = reactive({ currentPage: 1, pageSize: 5 })
+const pagination = reactive({ currentPage: 1, pageSize: 20 })
 
 const filteredData = computed(() => {
     const keyword = activeQuery.keyword.trim().toLowerCase()
@@ -87,7 +82,7 @@ const handleDelete = (row: unknown) => {
 }
 
 const goAdd = () => router.push("/crud/add")
-const goAddMultiple = () => router.push(`/crud/add/${Date.now()}`)
+const goAddMultiple = () => router.push(`/crud/add/${dayjs().format("MMDDHHmmss")}`)
 const goView = (row: unknown) => {
     const target = getListItem(row)
     router.push(`/crud/view/${target.id}`)
@@ -128,7 +123,7 @@ const goEdit = (row: unknown) => {
                         <span>新增 (单例新增页)</span>
                     </el-button>
                     <el-button text type="primary" @click="goAddMultiple">
-                        <el-icon><Plus /></el-icon>
+                        <el-icon><CirclePlus /></el-icon>
                         <span>新增 (多例新增页)</span>
                     </el-button>
                 </el-form-item>
@@ -147,7 +142,7 @@ const goEdit = (row: unknown) => {
                     <el-custom-table-column label="操作" width="190" fixed="right">
                         <template #default="{ row }">
                             <el-link type="primary" class="operation-link" @click="goView(row)">
-                                <el-icon><View /></el-icon>
+                                <el-icon><Document /></el-icon>
                                 &nbsp;
                                 <span>查看</span>
                             </el-link>
@@ -173,7 +168,6 @@ const goEdit = (row: unknown) => {
             <el-pagination
                 v-model:current-page="pagination.currentPage"
                 :page-size="pagination.pageSize"
-                :page-sizes="[5, 10, 20]"
                 :total="filteredData.length"
                 layout="total, sizes, prev, pager, next, jumper"
                 background

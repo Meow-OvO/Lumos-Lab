@@ -73,31 +73,31 @@ export const navRoutes = [
             {
                 path: "",
                 name: "crud",
-                meta: { title: "CRUD", icon: "mdi:database-edit-outline", menu: { visible: false } },
+                meta: { title: "CRUD", icon: "mdi:database-search-outline", menu: { visible: false } },
                 component: () => import("@/views/crud/list.vue")
             },
             {
                 path: "add",
                 name: "crud-single-add",
-                meta: { title: "CRUD新增 (单例)", menu: { visible: false, activePath: "/crud" } },
+                meta: { title: "CRUD新增 (单例)", icon: "ep:plus", menu: { visible: false, activePath: "/crud" } },
                 component: () => import("@/views/crud/edit.vue")
             },
             {
                 path: "add/:timestamp",
                 name: "crud-multiple-add",
-                meta: { title: "CRUD新增 (多例)", menu: { visible: false, activePath: "/crud" } },
+                meta: { title: "CRUD新增 (多例)", icon: "ep:circle-plus", menu: { visible: false, activePath: "/crud" } },
                 component: () => import("@/views/crud/edit.vue")
             },
             {
                 path: "view/:id",
                 name: "crud-view",
-                meta: { title: "CRUD查看", menu: { visible: false, activePath: "/crud" } },
+                meta: { title: "CRUD查看", icon: "ep:document", menu: { visible: false, activePath: "/crud" } },
                 component: () => import("@/views/crud/edit.vue")
             },
             {
                 path: "edit/:id",
                 name: "crudEdit",
-                meta: { title: "CRUD编辑", menu: { visible: false, activePath: "/crud" } },
+                meta: { title: "CRUD编辑", icon: "ep:edit", menu: { visible: false, activePath: "/crud" } },
                 component: () => import("@/views/crud/edit.vue")
             }
         ]

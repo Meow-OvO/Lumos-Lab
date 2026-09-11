@@ -7,11 +7,11 @@ const formData = reactive({
 
 const isAdd = computed(() => route.name === "crud-single-add" || route.name === "crud-multiple-add")
 const pageTitle = computed(() => {
-    if (route.name === "crud-multiple-add") return `新增 ${route.params.timestamp}`
-    if (route.name === "crud-single-add") return "新增(单例)"
-    if (route.name === "crud-view") return `查看 ${String(route.params.id || "")}`.trim()
+    if (route.name === "crud-multiple-add") return `新增 (多例 ${String(route.params.timestamp || "").slice(-6)})`
+    if (route.name === "crud-single-add") return "新增 (单例)"
+    if (route.name === "crud-view") return `查看 ${String(route.params.id || "")}`
 
-    return `编辑 ${String(route.params.id || "")}`.trim()
+    return `编辑 ${String(route.params.id || "")}`
 })
 
 watch(pageTitle, title => navTabStore.tabsUpdateCurrentTitle(title), { immediate: true })
