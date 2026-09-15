@@ -5,7 +5,15 @@ const breadcrumbStore = useBreadcrumbStore()
 
 defineOptions({ name: "crudEdit" })
 
-const formData = reactive({ name: "" })
+type RecordType = "notice" | "article" | "question"
+
+const typeOptions = [
+    { label: "通知", value: "notice" },
+    { label: "文章", value: "article" },
+    { label: "问答", value: "question" }
+] as const
+
+const formData = reactive<{ title: string; content: string; type: RecordType }>({ title: "", content: "", type: "notice" })
 
 const isAdd = computed(() => route.name === "crudSingleAdd" || route.name === "crudMultipleAdd")
 
@@ -25,7 +33,19 @@ onMounted(() => {
 </script>
 
 <template>
-    <div>{{ isAdd ? "新增" : "编辑" }}</div>
-
-    <el-input v-model="formData.name" />
+    <el-card class="m-3">
+        <el-form :model="formData" label-width="60px">
+            <el-form-item label="标题">
+                <el-input v-model="formData.title" placeholder="请输入标题" />
+            </el-form-item>
+            <el-form-item label="类型">
+                <el-select v-model="formData.type" :style="{ width: '240px' }" placeholder="请选择类型">
+                    <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
+                </el-select>
+            </el-form-item>
+            <el-form-item label="内容">
+                <el-input v-model="formData.content" type="textarea" :rows="8" placeholder="请输入内容" />
+            </el-form-item>
+        </el-form>
+    </el-card>
 </template>
