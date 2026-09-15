@@ -16,4 +16,5 @@ declare global {
   const lo_random: typeof import('lodash-es').random
   const lo_set: typeof import('lodash-es').set
   const lo_throttle: typeof import('lodash-es').throttle
+  const lo_uniqBy: typeof import('lodash-es').uniqBy
 }

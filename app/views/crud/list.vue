@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import dayjs from "dayjs"
+import { ElMessageBox } from "element-plus"
 interface ListItem {
     id: number
     title: string
@@ -81,6 +82,20 @@ const handleDelete = (row: unknown) => {
     if (pagination.currentPage > maxPage) pagination.currentPage = maxPage
 }
 
+const confirmDelete = async (row: unknown) => {
+    try {
+        await ElMessageBox.confirm("确认删除这条数据吗？", "删除确认", {
+            type: "warning",
+            confirmButtonText: "删除",
+            confirmButtonClass: "el-button--danger",
+            cancelButtonText: "取消"
+        })
+        handleDelete(row)
+    } catch {
+        return
+    }
+}
+
 const goAdd = () => router.push("/crud/add")
 const goAddMultiple = () => router.push(`/crud/add/${dayjs().format("MMDDHHmmss")}`)
 const goView = (row: unknown) => {
@@ -151,15 +166,11 @@ const goEdit = (row: unknown) => {
                                 &nbsp;
                                 <span>编辑</span>
                             </el-link>
-                            <el-popconfirm title="确认删除这条数据吗？" @confirm="handleDelete(row)">
-                                <template #reference>
-                                    <el-link type="danger" class="operation-link">
-                                        <el-icon><Delete /></el-icon>
-                                        &nbsp;
-                                        <span>删除</span>
-                                    </el-link>
-                                </template>
-                            </el-popconfirm>
+                            <el-link type="danger" class="operation-link" @click="confirmDelete(row)">
+                                <el-icon><Delete /></el-icon>
+                                &nbsp;
+                                <span>删除</span>
+                            </el-link>
                         </template>
                     </el-custom-table-column>
                 </el-table>

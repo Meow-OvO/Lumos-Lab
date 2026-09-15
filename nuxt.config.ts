@@ -3,7 +3,7 @@
 import dayjs from "dayjs"
 
 const getLodashAutoImports = (methods: string[]) => methods.map(method => [method, `lo_${method}`])
-const lodashAutoImports = ["cloneDeep", "debounce", "throttle", "get", "set", "omit", "omitBy", "isUndefined", "groupBy", "random"]
+const lodashAutoImports = ["cloneDeep", "debounce", "throttle", "get", "set", "omit", "omitBy", "isUndefined", "groupBy", "random", "uniqBy"]
 
 export default defineNuxtConfig({
     compatibilityDate: "2026-06-11",

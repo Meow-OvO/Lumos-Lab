@@ -24,6 +24,43 @@ export const navRoutes = [
     },
 
     {
+        path: "/crud",
+        meta: { layout: "nav", title: "CRUD", icon: "mdi:database-edit-outline" },
+        children: [
+            {
+                path: "",
+                name: "crud",
+                meta: { title: "CRUD", icon: "mdi:database-search-outline", menu: { visible: false } },
+                component: () => import("@/views/crud/list.vue")
+            },
+            {
+                path: "add",
+                name: "crudSingleAdd",
+                meta: { title: "CRUD新增 (单例)", icon: "ep:plus", keepAliveName: "crudEdit", menu: { visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/edit.vue")
+            },
+            {
+                path: "add/:timestamp",
+                name: "crudMultipleAdd",
+                meta: { title: "CRUD新增 (多例)", icon: "ep:circle-plus", keepAliveName: "crudEdit", menu: { visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/edit.vue")
+            },
+            {
+                path: "view/:id",
+                name: "crudView",
+                meta: { title: "CRUD查看", icon: "ep:document", keepAliveName: "crudEdit", menu: { visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/edit.vue")
+            },
+            {
+                path: "edit/:id",
+                name: "crudEdit",
+                meta: { title: "CRUD编辑", icon: "ep:edit", keepAliveName: "crudEdit", menu: { visible: false, activePath: "/crud" } },
+                component: () => import("@/views/crud/edit.vue")
+            }
+        ]
+    },
+
+    {
         path: "/report",
         name: "report",
         meta: { layout: "nav", title: "数据报表", icon: "material-symbols-light:table-outline-sharp" },
@@ -52,70 +89,21 @@ export const navRoutes = [
         name: "wangeditor",
         meta: { layout: "nav", title: "WangEditor", icon: "material-symbols:edit-note" },
         component: () => import("@/views/wangeditor/index.vue")
-    },
-
-    // {
-    //     path: "/crud",
-    //     name: "crud",
-    //     meta: { layout: "nav", title: "CRUD", icon: "mdi:database-edit-outline" },
-    //     component: () => import("@/views/crud/list.vue")
-    // },
-    // {
-    //     path: "/crud/add",
-    //     meta: { layout: "nav", title: "CRUD新增", icon: "mdi:plus", menu: { visible: false, activePath: "/crud" } },
-    //     component: () => import("@/views/crud/add.vue")
-    // },
-
-    {
-        path: "/crud",
-        meta: { layout: "nav", title: "CRUD", icon: "mdi:database-edit-outline" },
-        children: [
-            {
-                path: "",
-                name: "crud",
-                meta: { title: "CRUD", icon: "mdi:database-search-outline", menu: { visible: false } },
-                component: () => import("@/views/crud/list.vue")
-            },
-            {
-                path: "add",
-                name: "crud-single-add",
-                meta: { title: "CRUD新增 (单例)", icon: "ep:plus", menu: { visible: false, activePath: "/crud" } },
-                component: () => import("@/views/crud/edit.vue")
-            },
-            {
-                path: "add/:timestamp",
-                name: "crud-multiple-add",
-                meta: { title: "CRUD新增 (多例)", icon: "ep:circle-plus", menu: { visible: false, activePath: "/crud" } },
-                component: () => import("@/views/crud/edit.vue")
-            },
-            {
-                path: "view/:id",
-                name: "crud-view",
-                meta: { title: "CRUD查看", icon: "ep:document", menu: { visible: false, activePath: "/crud" } },
-                component: () => import("@/views/crud/edit.vue")
-            },
-            {
-                path: "edit/:id",
-                name: "crudEdit",
-                meta: { title: "CRUD编辑", icon: "ep:edit", menu: { visible: false, activePath: "/crud" } },
-                component: () => import("@/views/crud/edit.vue")
-            }
-        ]
     }
 
     // {
     //     path: "/nestedRoute",
     //     name: "nestedRoute",
-    //     meta: { layout: "nav", title: "多级路由", icon: "mdi:source-branch" },
+    //     meta: { layout: "nav", title: "多级路由", icon: "mdi:source-branch", breadcrumb: { clickable: false } },
     //     component: () => import("@/views/nestedRoute/index.vue"),
     //     children: [
     //         {
-    //             path: "level-one",
-    //             meta: { title: "第二级路由", icon: "mdi:arrow-down-right" },
+    //             path: "",
+    //             meta: { title: "第二级路由", icon: "mdi:arrow-down-right", breadcrumb: { clickable: false } },
     //             component: () => import("@/views/nestedRoute/level-one.vue"),
     //             children: [
     //                 {
-    //                     path: "level-two",
+    //                     path: "",
     //                     meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle" },
     //                     component: () => import("@/views/nestedRoute/level-two.vue")
     //                 },
@@ -138,11 +126,11 @@ export const navRoutes = [
     //         },
     //         {
     //             path: "level-one-2",
-    //             meta: { title: "第二级路由 2", icon: "mdi:arrow-down-right" },
+    //             meta: { title: "第二级路由 2", icon: "mdi:arrow-down-right", breadcrumb: { clickable: false } },
     //             component: () => import("@/views/nestedRoute/level-one.vue"),
     //             children: [
     //                 {
-    //                     path: "level-two-2",
+    //                     path: "",
     //                     meta: { title: "第三级路由 1", icon: "mdi:numeric-2-circle", menu: { visible: false, activePath: "/nestedRoute/level-one-2" } },
     //                     component: () => import("@/views/nestedRoute/level-two.vue")
     //                 }

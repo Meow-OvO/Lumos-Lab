@@ -1,6 +1,7 @@
 <script setup>
 import navTabs from "./nav/navTabs.vue"
 import navMenuItem from "./nav/navMenuItem.vue"
+import navBreadcrumb from "./nav/navBreadcrumb.vue"
 import { navRoutes } from "@/router.options"
 
 const navTabStore = useNavTabStore()
@@ -41,9 +42,11 @@ watch(menuCollapse, () => {
         <el-container>
             <el-header class="bg-white">
                 <el-row class="h-full" align="middle" justify="space-between">
-                    <el-row>
+                    <el-row align="middle">
                         <el-icon size="24px" v-if="!menuCollapse" @click="menuCollapse = true"><Fold /></el-icon>
                         <el-icon size="24px" v-if="menuCollapse" @click="menuCollapse = false"><Expand /></el-icon>
+
+                        <navBreadcrumb class="leading-4" />
                     </el-row>
 
                     <el-row>

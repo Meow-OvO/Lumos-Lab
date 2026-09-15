@@ -5,6 +5,7 @@ import type { RouteLocationNormalized } from "vue-router"
 export interface NavTab {
     path: string
     name?: string
+    keepAliveName?: string
     title?: string
     icon?: string
 }
@@ -23,6 +24,7 @@ export const useNavTabStore = defineStore(
         const createNavTab = (route: RouteLocationNormalized): NavTab => ({
             path: route.path,
             name: typeof route.name === "string" ? route.name : undefined,
+            keepAliveName: typeof route.meta.keepAliveName === "string" ? route.meta.keepAliveName : undefined,
             title: typeof route.meta.title === "string" ? route.meta.title : undefined,
             icon: typeof route.meta.icon === "string" ? route.meta.icon : undefined
         })
@@ -31,7 +33,8 @@ export const useNavTabStore = defineStore(
             keepAliveNameList.value.splice(0, keepAliveNameList.value.length)
 
             tabs.forEach(tab => {
-                const name = tab.name
+                const resolvedKeepAliveName = router.resolve(tab.path).meta.keepAliveName
+                const name = tab.keepAliveName || (typeof resolvedKeepAliveName === "string" ? resolvedKeepAliveName : tab.name)
                 if (typeof name !== "string" || !name) return
 
                 if (!keepAliveNameList.value.includes(name)) keepAliveNameList.value.push(name)
@@ -52,7 +55,10 @@ export const useNavTabStore = defineStore(
 
         const tabsAdd = (route: RouteLocationNormalized) => {
             const repeatedTab = cachedTabs.value.find(t => t.path === route.path)
-            if (repeatedTab) return
+            if (repeatedTab) {
+                syncKeepAliveNameList(cachedTabs.value)
+                return
+            }
 
             cachedTabs.value.push(createNavTab(route))
             syncKeepAliveNameList(cachedTabs.value)
