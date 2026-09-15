@@ -17,13 +17,7 @@ export default defineNuxtConfig({
         "@nuxt/icon",
         "@formkit/auto-animate",
         "@element-plus/nuxt",
-        [
-            "unplugin-auto-import/nuxt",
-            {
-                dts: "./types/lodash-global.d.ts",
-                imports: [{ "lodash-es": getLodashAutoImports(lodashAutoImports) }]
-            }
-        ]
+        ["unplugin-auto-import/nuxt", { dts: "./types/lodash-global.d.ts", imports: [{ "lodash-es": getLodashAutoImports(lodashAutoImports) }] }]
     ],
     devServer: { port: 4060 },
     elementPlus: { icon: "", defaultLocale: "zh-cn", globalConfig: { size: "default" } },
