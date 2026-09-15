@@ -1,15 +1,2 @@
-html,
-body {
-    background-color: #f6f8fc;
-    font-family: Inter, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
-}
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-* {
-    margin: 0;
-}
+@import "./element-plus.css";
+@import "./reset.css";

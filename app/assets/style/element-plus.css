@@ -1,0 +1,6 @@
+.el-form--inline .el-form-item .el-input,
+.el-form--inline .el-form-item .el-cascader,
+.el-form--inline .el-form-item .el-select,
+.el-form--inline .el-form-item .el-autocomplete {
+    width: 240px;
+}
