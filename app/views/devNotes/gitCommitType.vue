@@ -41,7 +41,7 @@ const copyCommitType = async (commitType: commitTypeItem) => {
     <el-card class="text-[14px]">
         <el-custom-card-title> GIT 提交类型 </el-custom-card-title>
 
-        <p v-for="item in commitType">
+        <p v-for="item in commitType" class="text-ellipsis text-nowrap overflow-hidden">
             <el-tag effect="dark" :class="{ 'cursor-pointer': item.status === 'normal' }" @click="copyCommitType(item)">
                 <el-row>
                     <span class="mr-2">{{ item.type }}</span>
