@@ -28,7 +28,7 @@ const pageTitle = computed(() => {
 watch(pageTitle, title => navTabStore.tabsUpdateCurrentTitle(title), { immediate: true })
 
 onMounted(() => {
-    breadcrumbStore.setBreadcrumbs(route.path, [{ title: "CRUD" }, { title: pageTitle.value, path: route.path, clickable: false }])
+    breadcrumbStore.setBreadcrumbs(route.path, [{ path: "/crud" }, { title: pageTitle.value }])
 })
 </script>
 
