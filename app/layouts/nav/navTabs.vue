@@ -5,8 +5,18 @@ import { useHorizontalScroll } from "@/composables/useHorizontalScroll"
 
 const navTabStore = useNavTabStore()
 const router = useRouter()
+const route = useRoute()
+
+const emits = defineEmits<{
+    tabRefresh: []
+}>()
 
 const containerRef = ref<HTMLElement | null>(null)
+const dropdownRef = ref<{ handleOpen: () => void } | null>(null)
+
+interface VirtualReference {
+    getBoundingClientRect: () => DOMRect
+}
 
 interface DragState {
     isDragging: boolean
@@ -27,6 +37,34 @@ const drag: DragState = reactive({
     startX: 0,
     startY: 0
 })
+
+const contextMenu = reactive({
+    x: 0,
+    y: 0,
+    tab: null as NavTab | null
+})
+
+const virtualReference: VirtualReference = {
+    getBoundingClientRect: () => new DOMRect(contextMenu.x, contextMenu.y, 0, 0)
+}
+
+const getContextTabIndex = (tab: NavTab) => navTabStore.cachedTabs.findIndex(item => item.path === tab.path)
+
+const openContextMenu = (event: MouseEvent, tab: NavTab) => {
+    contextMenu.x = event.clientX
+    contextMenu.y = event.clientY
+    contextMenu.tab = tab
+    dropdownRef.value?.handleOpen()
+}
+
+const runContextAction = (tab: NavTab, action: "refresh" | "close" | "others" | "left" | "right" | "all") => {
+    if (action === "refresh" && tab.path === route.path) emits("tabRefresh")
+    if (action === "close") navTabStore.tabsRemove(tab)
+    if (action === "others") navTabStore.tabsRemoveOthers(tab.path)
+    if (action === "left") navTabStore.tabsRemoveLeft(tab.path)
+    if (action === "right") navTabStore.tabsRemoveRight(tab.path)
+    if (action === "all") navTabStore.tabsRemoveAll()
+}
 
 const getSortBars = (): HTMLElement[] => {
     if (!containerRef.value) return []
@@ -124,6 +162,8 @@ const resetDragState = () => {
 
 // ==================== 事件处理器 ====================
 const onMouseDown = (e: MouseEvent) => {
+    if (e.button !== 0) return
+
     const target = e.target as HTMLElement
     const tabElement = target.closest(".single-tab")
     if (!(tabElement instanceof HTMLElement)) return
@@ -180,10 +220,52 @@ onBeforeUnmount(() => {
                 :closeable="!(tab.path === navTabStore.homeTabPath && navTabStore.cachedTabs.length === 1)"
                 @tab-click="tabClick"
                 @tab-close="navTabStore.tabsRemove"
+                @contextmenu.prevent="openContextMenu($event, tab)"
             />
 
             <div class="sort-base-bar" :data-sort-path="tab.path" :class="{ active: drag.nearestPath === tab.path && drag.isDragging }" />
         </template>
+
+        <el-dropdown ref="dropdownRef" :virtual-ref="virtualReference" virtual-triggering trigger="contextmenu" placement="bottom-start">
+            <template #dropdown>
+                <el-dropdown-menu v-if="contextMenu.tab">
+                    <el-dropdown-item :disabled="contextMenu.tab.path !== route.path" @click="runContextAction(contextMenu.tab, 'refresh')">
+                        <Icon name="mdi:refresh" class="mr-1" />
+                        <span>刷新</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item
+                        :disabled="navTabStore.cachedTabs.length === 1 && getContextTabIndex(contextMenu.tab) === 0"
+                        @click="runContextAction(contextMenu.tab, 'close')"
+                    >
+                        <Icon name="mdi:close" class="mr-1" />
+                        <span>关闭</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item :disabled="navTabStore.cachedTabs.length <= 1" divided @click="runContextAction(contextMenu.tab, 'others')">
+                        <Icon name="mdi:close-circle-outline" class="mr-1" />
+                        <span>关闭其他</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item :disabled="getContextTabIndex(contextMenu.tab) <= 0" @click="runContextAction(contextMenu.tab, 'left')">
+                        <Icon name="mdi:arrow-left" class="mr-1" />
+                        <span>关闭左侧</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item
+                        :disabled="getContextTabIndex(contextMenu.tab) === -1 || getContextTabIndex(contextMenu.tab) >= navTabStore.cachedTabs.length - 1"
+                        @click="runContextAction(contextMenu.tab, 'right')"
+                    >
+                        <Icon name="mdi:arrow-right" class="mr-1" />
+                        <span>关闭右侧</span>
+                    </el-dropdown-item>
+                    <el-dropdown-item
+                        :disabled="navTabStore.cachedTabs.length === 1 && getContextTabIndex(contextMenu.tab) === 0"
+                        divided
+                        @click="runContextAction(contextMenu.tab, 'all')"
+                    >
+                        <Icon name="mdi:close-circle" class="mr-1" />
+                        <span>关闭所有</span>
+                    </el-dropdown-item>
+                </el-dropdown-menu>
+            </template>
+        </el-dropdown>
     </div>
 </template>
 

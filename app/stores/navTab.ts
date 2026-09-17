@@ -97,9 +97,8 @@ export const useNavTabStore = defineStore(
             if (isCurrent && targetPath) router.push(targetPath)
         }
 
-        const tabsRemoveOthers = () => {
-            const currentPath = currentRoute.value.path
-            const index = cachedTabs.value.findIndex(t => t.path === currentPath)
+        const tabsRemoveOthers = (path = currentRoute.value.path) => {
+            const index = cachedTabs.value.findIndex(t => t.path === path)
 
             if (index === -1) return
 
@@ -108,18 +107,20 @@ export const useNavTabStore = defineStore(
 
             cachedTabs.value.splice(0, cachedTabs.value.length, currentTab)
             syncKeepAliveNameList(cachedTabs.value)
+
+            if (currentRoute.value.path !== path) router.push(path)
         }
 
-        const tabsRemoveLeft = () => {
-            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
+        const tabsRemoveLeft = (path = currentRoute.value.path) => {
+            const index = cachedTabs.value.findIndex(t => t.path === path)
             if (index !== -1) {
                 cachedTabs.value.splice(0, index)
                 syncKeepAliveNameList(cachedTabs.value)
             }
         }
 
-        const tabsRemoveRight = () => {
-            const index = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
+        const tabsRemoveRight = (path = currentRoute.value.path) => {
+            const index = cachedTabs.value.findIndex(t => t.path === path)
             if (index !== -1) {
                 cachedTabs.value.splice(index + 1)
                 syncKeepAliveNameList(cachedTabs.value)

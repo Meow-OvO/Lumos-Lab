@@ -58,7 +58,7 @@ watch(menuCollapse, () => {
             </el-header>
 
             <el-row class="nav-tab-container">
-                <navTabs ref="navTabsRef" class="flex-1" />
+                <navTabs ref="navTabsRef" class="flex-1" @tab-refresh="reloadCurrentPage" />
 
                 <el-row justify="center" align="middle" class="px-3">
                     <Icon class="mr-2 cursor-pointer" name="mage:reload" @click="reloadCurrentPage" />
