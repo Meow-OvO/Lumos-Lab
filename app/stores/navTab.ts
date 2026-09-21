@@ -114,16 +114,22 @@ export const useNavTabStore = defineStore(
         const tabsRemoveLeft = (path = currentRoute.value.path) => {
             const index = cachedTabs.value.findIndex(t => t.path === path)
             if (index !== -1) {
+                const currentIndex = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
                 cachedTabs.value.splice(0, index)
                 syncKeepAliveNameList(cachedTabs.value)
+
+                if (currentIndex !== -1 && currentIndex < index) router.push(path)
             }
         }
 
         const tabsRemoveRight = (path = currentRoute.value.path) => {
             const index = cachedTabs.value.findIndex(t => t.path === path)
             if (index !== -1) {
+                const currentIndex = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
                 cachedTabs.value.splice(index + 1)
                 syncKeepAliveNameList(cachedTabs.value)
+
+                if (currentIndex > index) router.push(path)
             }
         }
 
