@@ -60,7 +60,10 @@ export const useNavTabStore = defineStore(
                 return
             }
 
-            cachedTabs.value.push(createNavTab(route))
+            // 新标签插入到当前标签右侧，而不是固定追加到末尾
+            const currentIndex = cachedTabs.value.findIndex(t => t.path === currentRoute.value.path)
+            const insertIndex = currentIndex >= 0 ? currentIndex + 1 : cachedTabs.value.length
+            cachedTabs.value.splice(insertIndex, 0, createNavTab(route))
             syncKeepAliveNameList(cachedTabs.value)
         }
 
@@ -95,6 +98,13 @@ export const useNavTabStore = defineStore(
             syncKeepAliveNameList(cachedTabs.value)
 
             if (isCurrent && targetPath) router.push(targetPath)
+        }
+
+        // 先跳转再关闭当前标签，避免 tabsRemove 自动跳到相邻标签
+        const currentTabCloseAndNavigateTo = async (targetPath: string) => {
+            const tabPath = currentRoute.value.path
+            await router.push(targetPath)
+            tabsRemove({ path: tabPath })
         }
 
         const tabsRemoveOthers = (path = currentRoute.value.path) => {
@@ -148,6 +158,7 @@ export const useNavTabStore = defineStore(
             hasTabsRight,
             tabsAdd,
             tabsRemove,
+            currentTabCloseAndNavigateTo,
             tabsRemoveAll,
             tabsRemoveOthers,
             tabsRemoveLeft,
