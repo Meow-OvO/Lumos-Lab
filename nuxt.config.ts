@@ -52,11 +52,11 @@ export default defineNuxtConfig({
     vite: {
         optimizeDeps: {
             include: [
-                "@amap/amap-jsapi-loader", // CJS
+                "@amap/amap-jsapi-loader",
                 "@faker-js/faker",
                 "@vue/devtools-core",
                 "@vue/devtools-kit",
-                "dayjs", // CJS
+                "dayjs",
                 "dayjs/plugin/*.js",
                 "echarts",
                 "lakelib",
