@@ -67,6 +67,12 @@ export const navRoutes = [
         component: () => import("@/views/report/index.vue")
     },
     {
+        path: "/vxeTable",
+        name: "vxeTable",
+        meta: { layout: "nav", title: "VXE表格", icon: "mdi:table-large" },
+        component: () => import("@/views/vxeTable/index.vue")
+    },
+    {
         path: "/millionDataEcharts",
         name: "millionDataEcharts",
         meta: { layout: "nav", title: "LTTB降采图形", icon: "mdi:chart-line" },

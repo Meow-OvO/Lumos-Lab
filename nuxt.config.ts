@@ -17,10 +17,28 @@ export default defineNuxtConfig({
         "@nuxt/icon",
         "@formkit/auto-animate",
         "@element-plus/nuxt",
+        "vxe-table-nuxt",
         ["unplugin-auto-import/nuxt", { dts: "./types/lodash-global.d.ts", imports: [{ "lodash-es": getLodashAutoImports(lodashAutoImports) }] }]
     ],
     devServer: { port: 4060 },
     elementPlus: { icon: "", defaultLocale: "zh-cn", globalConfig: { size: "default" } },
+    // vxe-table 全局配置：仅对 vxe-grid / vxe-table 生效，不影响 element-plus 表格
+    vxeTableSetting: {
+        globalConfig: {
+            // vxe-grid 的 size 只读 grid.size（不读 table.size），需要单独配置
+            grid: { size: "mini" },
+            table: {
+                border: true,
+                stripe: true,
+                align: "center",
+                headerAlign: "center",
+                showOverflow: "tooltip",
+                size: "mini",
+                treeConfig: { hasChild: "hasChildren", childrenField: "children" },
+                rowConfig: { isCurrent: true, isHover: true }
+            }
+        }
+    },
     app: { head: { title: "Lumos Lab" }, baseURL: "/Lumos-Lab/" },
     css: ["@/assets/style/index.css", "ol/ol.css"],
     runtimeConfig: { public: { buildTime: dayjs().format("YYYY-MM-DD HH:mm:ss") } },
@@ -42,7 +60,8 @@ export default defineNuxtConfig({
                 "dayjs/plugin/*.js",
                 "echarts",
                 "lakelib",
-                "@wangeditor/editor"
+                "@wangeditor/editor",
+                "vxe-table"
             ]
         }
     }
