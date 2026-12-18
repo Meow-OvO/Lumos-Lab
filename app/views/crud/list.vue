@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import dayjs from "dayjs"
-import { ElMessageBox } from "element-plus"
-interface ListItem {
-    id: number
-    title: string
-    content: string
-    type: "notice" | "article" | "question"
-}
+import { ElMessage, ElMessageBox } from "element-plus"
+import { Delete } from "@element-plus/icons-vue"
+import { useCrudStore } from "./store"
+import type { CrudItem } from "./store"
 
 defineOptions({ name: "crud" })
 
 const router = useRouter()
+
+const crudStore = useCrudStore()
+const signalStore = useSignalStore()
 
 const typeOptions = [
     { label: "通知", value: "notice" },
@@ -18,16 +18,9 @@ const typeOptions = [
     { label: "问答", value: "question" }
 ]
 
-const typeTextMap: Record<ListItem["type"], string> = { notice: "通知", article: "文章", question: "问答" }
+const typeTextMap: Record<CrudItem["type"], string> = { notice: "通知", article: "文章", question: "问答" }
 
-const tableData = ref<ListItem[]>([
-    { id: 1, title: "系统升级通知", content: "平台将在周五晚间进行例行维护。", type: "notice" },
-    { id: 2, title: "表格缓存实践", content: "整理后台标签页和 KeepAlive 的使用经验。", type: "article" },
-    { id: 3, title: "如何重置筛选", content: "点击重置按钮后恢复默认查询条件。", type: "question" },
-    { id: 4, title: "数据导入说明", content: "支持按模板批量导入业务数据。", type: "notice" },
-    { id: 5, title: "本地分页示例", content: "前端根据查询结果进行分页切片。", type: "article" },
-    { id: 6, title: "删除后分页处理", content: "删除最后一页数据后自动回退页码。", type: "question" }
-])
+const loading = ref(false)
 
 const queryForm = reactive({ keyword: "", type: "" })
 
@@ -38,7 +31,7 @@ const pagination = reactive({ currentPage: 1, pageSize: 20 })
 const filteredData = computed(() => {
     const keyword = activeQuery.keyword.trim().toLowerCase()
 
-    return tableData.value.filter(item => {
+    return crudStore.list.filter(item => {
         const matchedKeyword = !keyword || item.title.toLowerCase().includes(keyword) || item.content.toLowerCase().includes(keyword)
         const matchedType = !activeQuery.type || item.type === activeQuery.type
 
@@ -51,10 +44,14 @@ const pagedData = computed(() => {
     return filteredData.value.slice(start, start + pagination.pageSize)
 })
 
-const handleSearch = () => {
+const handleSearch = async () => {
+    loading.value = true
+    await new Promise(resolve => setTimeout(resolve, 300))
+
     activeQuery.keyword = queryForm.keyword
     activeQuery.type = queryForm.type
     pagination.currentPage = 1
+    loading.value = false
 }
 
 const handleReset = () => {
@@ -70,13 +67,14 @@ const handlePageSizeChange = (pageSize: number) => {
     pagination.currentPage = 1
 }
 
-const getListItem = (row: unknown) => row as ListItem
+const getListItem = (row: unknown) => row as CrudItem
 const getTypeText = (row: unknown) => typeTextMap[getListItem(row).type]
 const getRowIndex = (index: number) => (pagination.currentPage - 1) * pagination.pageSize + index + 1
 
 const handleDelete = (row: unknown) => {
     const target = getListItem(row)
-    tableData.value = tableData.value.filter(item => item.id !== target.id)
+    crudStore.remove(target.id)
+    ElMessage.success("删除成功")
 
     const maxPage = Math.max(1, Math.ceil(filteredData.value.length / pagination.pageSize))
     if (pagination.currentPage > maxPage) pagination.currentPage = maxPage
@@ -85,6 +83,7 @@ const handleDelete = (row: unknown) => {
 const confirmDelete = async (row: unknown) => {
     try {
         await ElMessageBox.confirm("确认删除这条数据吗？", "删除确认", {
+            icon: markRaw(Delete),
             type: "warning",
             confirmButtonText: "删除",
             confirmButtonClass: "el-button--danger",
@@ -95,6 +94,12 @@ const confirmDelete = async (row: unknown) => {
         return
     }
 }
+
+// 数据由共享 store 提供，收到刷新信号后只需修正越界页码
+watch(signalStore.signal("crud-list"), () => {
+    const maxPage = Math.max(1, Math.ceil(filteredData.value.length / pagination.pageSize))
+    if (pagination.currentPage > maxPage) pagination.currentPage = maxPage
+})
 
 const goAdd = () => router.push("/crud/add")
 const goAddMultiple = () => router.push(`/crud/add/${dayjs().format("MMDDHHmmss")}`)
@@ -145,32 +150,29 @@ const goEdit = (row: unknown) => {
             </el-form>
 
             <div class="relative overflow-hidden w-full" :style="{ flex: 1 }">
-                <el-table :data="pagedData" border stripe class="absolute inset-0" height="100%" show-overflow-tooltip>
+                <el-table v-loading="loading" :data="pagedData" border stripe class="absolute inset-0" height="100%" show-overflow-tooltip>
                     <el-custom-table-column type="index" label="序号" width="70" fixed="left" :index="getRowIndex" />
-                    <el-custom-table-column prop="title" label="标题" min-width="180" fixed="left" />
-                    <el-custom-table-column prop="content" label="内容" min-width="260" />
+                    <el-custom-table-column prop="title" label="标题" min-width="200" fixed="left" />
+                    <el-custom-table-column prop="content" label="内容" min-width="300" />
                     <el-custom-table-column label="类型" width="100">
                         <template #default="{ row }">
                             <el-tag>{{ getTypeText(row) }}</el-tag>
                         </template>
                     </el-custom-table-column>
-                    <el-custom-table-column label="操作" width="190" fixed="right">
+                    <el-custom-table-column label="操作" width="210" fixed="right">
                         <template #default="{ row }">
-                            <el-link type="primary" class="operation-link" @click="goView(row)">
-                                <el-icon><Document /></el-icon>
-                                &nbsp;
+                            <el-button type="primary" link class="mr-1" @click="goView(row)">
+                                <icon name="ep:document" />
                                 <span>查看</span>
-                            </el-link>
-                            <el-link type="primary" class="operation-link" @click="goEdit(row)">
-                                <el-icon><Edit /></el-icon>
-                                &nbsp;
+                            </el-button>
+                            <el-button type="primary" link class="mr-1" @click="goEdit(row)">
+                                <icon name="ep:edit" />
                                 <span>编辑</span>
-                            </el-link>
-                            <el-link type="danger" class="operation-link" @click="confirmDelete(row)">
-                                <el-icon><Delete /></el-icon>
-                                &nbsp;
+                            </el-button>
+                            <el-button type="danger" link @click="confirmDelete(row)">
+                                <icon name="ep:delete" />
                                 <span>删除</span>
-                            </el-link>
+                            </el-button>
                         </template>
                     </el-custom-table-column>
                 </el-table>
@@ -196,14 +198,5 @@ const goEdit = (row: unknown) => {
 
 .type-select {
     width: 180px;
-}
-
-.operation-link {
-    margin-right: 10px;
-    gap: 2px;
-}
-
-.operation-link:last-child {
-    margin-right: 0;
 }
 </style>
