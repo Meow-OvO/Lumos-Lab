@@ -47,6 +47,9 @@ export const useFitHeight = (options: UseFitHeightOptions): UseFitHeightReturn =
             return
         }
 
+        // KeepAlive 失活时 DOM 被移出文档，此时量到的是 0，直接跳过避免写入错误高度
+        if (!targetEl.isConnected) return
+
         if (bottomSpace !== undefined) {
             const { top } = targetEl.getBoundingClientRect()
             height.value = `calc(100vh - ${top}px - ${bottomSpace}px)`
@@ -98,6 +101,11 @@ export const useFitHeight = (options: UseFitHeightOptions): UseFitHeightReturn =
         if (shouldObserve("window")) {
             window.addEventListener("resize", scheduleCalcHeight)
         }
+    })
+
+    // KeepAlive 组件被重新激活时不会重新挂载，需在激活后重算一次
+    onActivated(() => {
+        nextTick(scheduleCalcHeight)
     })
 
     onBeforeUnmount(() => {
